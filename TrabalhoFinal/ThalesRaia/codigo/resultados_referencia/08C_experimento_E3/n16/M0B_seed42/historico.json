@@ -1,0 +1,53 @@
+{
+  "modelo": "M0B",
+  "seed": 42,
+  "features": 11,
+  "parametros": null,
+  "tempo_treino_s": 0.3521138000069186,
+  "validacao": {
+    "accuracy": 0.95,
+    "balanced_accuracy": 0.95,
+    "macro_f1": 0.9493471157081018,
+    "confusion": [
+      [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        64,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        63,
+        0,
+        0
+      ],
+      [
+        0,
+        15,
+        0,
+        49,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        64
+      ]
+    ],
+    "loss": null,
+    "n": 320,
+    "inferencia_s": 0.04797290000715293
+  },
+  "sha256_modelo": "58949bbd4bedcae019665d64e05ecaebe7b8f756a7196347fa740080fa313ed0"
+}

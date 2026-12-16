@@ -1,0 +1,20 @@
+{
+  "manifesto_sha256": "1f98623abc38d4fe7cb2107e2340b44bc68c49a0342f09d03aab5a6bfc8e1b70",
+  "shape": [
+    2240,
+    64,
+    2398
+  ],
+  "dtype": "float32",
+  "fs": 30720000.0,
+  "fc": 3600000000.0,
+  "seed": 42,
+  "script": "48709132ae56c841f5752ef2d22f8c34a5bce2ffc33017a47d91f33978af53a0",
+  "modules": {
+    "04G2_padronizacao_representacao": "4db7adbc3e6f910f73457f976e51ee3ca0ab72e816a13d30a2608dc46292ae2f",
+    "06A_preparacao_lote_piloto": "a6d4cc1668b952f17708a7c10c2c4f1b26cdc582198d2a18e7d2cff7fbb8153c",
+    "06C2_reducao_assimetrica": "204eff155dac56ac9dd9f68bfdad9239203662762bc40e57e3ac4f642ad123ac"
+  },
+  "numpy": "2.4.6",
+  "arquivo_X": "dados/processados/06E3_geracao_dataset_definitivo/X.npy"
+}

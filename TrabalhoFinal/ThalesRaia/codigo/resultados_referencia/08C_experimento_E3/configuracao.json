@@ -1,0 +1,51 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "modelos": [
+    "M0A",
+    "M0B",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "epochs": 30,
+  "patience": 5,
+  "batch": 8,
+  "lr": 0.001,
+  "ae_epochs": 15,
+  "trees": 200,
+  "threads": 4,
+  "protocolo": "E3",
+  "levels": [
+    8,
+    16,
+    40,
+    80,
+    160,
+    312
+  ],
+  "pretreino": "1593 sem rotulos, encoder fixo por seed",
+  "manifestos": {
+    "8": "9a906775e9ae8f9808d07e4d1719d3bf2429b45cb40519c289f9335f47d441c3",
+    "16": "aa17f0d3135cfcf5e552ef7478531b192580b1123844438b218a682e9ba05005",
+    "40": "b6859a27b02c8fd1d36977ee0bc350d836cf656ce5e23284da2edfcc3061a277",
+    "80": "0bca4254a768025b0446b51d49a740af49408484edf3f2b5050556b86a68a262",
+    "160": "1e903ec0d28514b9b0bfab8e8daf38131811d666df6a69048480c23cf0938ebf",
+    "312": "107f037adf656e4cc663b3db0bb54cff81a0a1d6eecdc7c6c2713060173b7a7f",
+    "pretreino": "02313b0df676c0b136bbb5f45e3b0a9fa9c6024c92f9ad50ccf3aabe5b8cf83b",
+    "validacao": "5220331b63c235d9aa9d7799361edf314384eae64233070c0f7ceb5d5a28e5bf",
+    "teste": "190d020f3fa1363e65a85c5fc14bc624a6f90bcafeeb4d4f02071e92dc02492a"
+  },
+  "codigo": {
+    "08c_experimento_e3.py": "1d9393ef563ece7ee7755c052ba100aab6264b69b8fc9b480126ea65052ea116",
+    "07B_dataset.py": "b7efb4434363cc6e173c0a0800287283640ef12ba0843203bbbac3a28a1af5dc",
+    "07C_modelos.py": "51cbf1ab7c925745e6ec8cc617f5706cba5c2ac90ff1fc81271b15e03c3d70c4",
+    "07D_treinamento.py": "337cc41e4df33cb22d93a9225369debfe135e31d1d09a835ebfe66f0439e3832"
+  }
+}

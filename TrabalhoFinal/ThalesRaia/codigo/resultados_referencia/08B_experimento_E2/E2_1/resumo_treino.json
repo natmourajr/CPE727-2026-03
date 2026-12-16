@@ -1,0 +1,1599 @@
+{
+  "protocolo": "E2_1",
+  "status": "OK",
+  "teste_lido": false,
+  "extracao_treino_s": 7.571505200001411,
+  "extracao_validacao_s": 1.468292499994277,
+  "execucoes": [
+    {
+      "modelo": "M0A",
+      "seed": 42,
+      "features": 64,
+      "parametros": null,
+      "tempo_treino_s": 0.7517638999997871,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.05004600000393111
+      },
+      "sha256_modelo": "52ebf76577d9fe31c575b83fef81ecce0f22ba3d7f1f5c654105bf5e59ab0b24"
+    },
+    {
+      "modelo": "M0B",
+      "seed": 42,
+      "features": 11,
+      "parametros": null,
+      "tempo_treino_s": 0.3618393999931868,
+      "validacao": {
+        "accuracy": 0.78125,
+        "balanced_accuracy": 0.78125,
+        "macro_f1": 0.7157759589151019,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.06106190000718925
+      },
+      "sha256_modelo": "3a14a976ceea6c5562865540969ce03e858b4a17d4a2d64e894ff2f480440bf4"
+    },
+    {
+      "modelo": "M1",
+      "seed": 42,
+      "parametros": 4912357,
+      "best_epoch": 1,
+      "tempo_treino_s": 22.394233400002122,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.02945147370264749,
+        "n": 160,
+        "inferencia_s": 0.10251260000222828
+      },
+      "sha256_modelo": "177ae824d0aed6aa4b01b6b2c6d9a14cc0c4684c4d309d11c256b9e1046b2310"
+    },
+    {
+      "modelo": "M2",
+      "seed": 42,
+      "parametros": 926765,
+      "best_epoch": 1,
+      "tempo_treino_s": 49.85029260000738,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.10114313976082485,
+        "n": 160,
+        "inferencia_s": 0.4215674000006402
+      },
+      "sha256_modelo": "eaddbca9fd9c35af8340700cd9c3305cccf872872ba5ea44bdd093932c5b4b2c"
+    },
+    {
+      "modelo": "M3",
+      "seed": 42,
+      "parametros": 926765,
+      "best_epoch": 4,
+      "tempo_treino_s": 75.58774560000165,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.006284684895354076,
+        "n": 160,
+        "inferencia_s": 0.4212868000031449
+      },
+      "sha256_modelo": "35878e91702f3c0d4940f82af8fa8cd48069f80f6884de09e638638f7a3d06d3"
+    },
+    {
+      "modelo": "M4",
+      "seed": 42,
+      "parametros": 926765,
+      "best_epoch": 1,
+      "tempo_treino_s": 268.1795279999933,
+      "validacao": {
+        "accuracy": 0.7,
+        "balanced_accuracy": 0.7,
+        "macro_f1": 0.641076900193366,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            28,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            20,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            31,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.7093160308897495,
+        "n": 160,
+        "inferencia_s": 0.37003099999856204
+      },
+      "sha256_modelo": "ee7a2e9b0cd015ac4b3adcac4b63cc270d43037b921dca32d4c6ad3a2cee0ef4"
+    },
+    {
+      "modelo": "M0A",
+      "seed": 43,
+      "features": 64,
+      "parametros": null,
+      "tempo_treino_s": 0.36878069999511354,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.03771679999772459
+      },
+      "sha256_modelo": "c5d5b9835d9141958a0893557d40377044ed08bee56b429e1774260dedb4036b"
+    },
+    {
+      "modelo": "M0B",
+      "seed": 43,
+      "features": 11,
+      "parametros": null,
+      "tempo_treino_s": 0.3556270000117365,
+      "validacao": {
+        "accuracy": 0.7875,
+        "balanced_accuracy": 0.7875,
+        "macro_f1": 0.7215989684074791,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            30,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.06191479999688454
+      },
+      "sha256_modelo": "990d49cfae200ef27dfc4701c08aad79d76113f34dd9f063bbdfbdc4fb3e4e3f"
+    },
+    {
+      "modelo": "M1",
+      "seed": 43,
+      "parametros": 4912357,
+      "best_epoch": 13,
+      "tempo_treino_s": 72.33439079999516,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.056254357119905764,
+        "n": 160,
+        "inferencia_s": 0.10052340000402182
+      },
+      "sha256_modelo": "d8fa576d5a7af07a6b2d44b6381fcf98139db60bcad388c20cad986a6e57ea28"
+    },
+    {
+      "modelo": "M2",
+      "seed": 43,
+      "parametros": 926765,
+      "best_epoch": 1,
+      "tempo_treino_s": 50.25274729999364,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.2217128669959493,
+        "n": 160,
+        "inferencia_s": 0.35973560001002625
+      },
+      "sha256_modelo": "f4e9d9d2d84bb984311c5ab5cd01ac3ab0f88d9bf0d4b26ee11c4fe82e5e32cf"
+    },
+    {
+      "modelo": "M3",
+      "seed": 43,
+      "parametros": 926765,
+      "best_epoch": 6,
+      "tempo_treino_s": 94.70065889999387,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.0035243436010205186,
+        "n": 160,
+        "inferencia_s": 0.4399074999964796
+      },
+      "sha256_modelo": "503712acf5b2873c1c2cd94e0f4c1ad455861456c72098110f51244ad8260c67"
+    },
+    {
+      "modelo": "M4",
+      "seed": 43,
+      "parametros": 926765,
+      "best_epoch": 10,
+      "tempo_treino_s": 354.1014092000114,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.008947533890750491,
+        "n": 160,
+        "inferencia_s": 0.37839850000455044
+      },
+      "sha256_modelo": "32a3050515ff9c1dcb5b200c70c5bf4acf86556f8d92496300eea92c01227eb7"
+    },
+    {
+      "modelo": "M0A",
+      "seed": 44,
+      "features": 64,
+      "parametros": null,
+      "tempo_treino_s": 0.42379909999726806,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.04924530000425875
+      },
+      "sha256_modelo": "bc8264b3e009d127f30ca0f84306866d697efacc6633515eb336689b24707995"
+    },
+    {
+      "modelo": "M0B",
+      "seed": 44,
+      "features": 11,
+      "parametros": null,
+      "tempo_treino_s": 0.43371850000403356,
+      "validacao": {
+        "accuracy": 0.79375,
+        "balanced_accuracy": 0.79375,
+        "macro_f1": 0.7274493927125507,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            31,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.04893620000802912
+      },
+      "sha256_modelo": "25c08136178ff774a173e78e1bce92293b79826091d3f066634438eb0ad312c5"
+    },
+    {
+      "modelo": "M1",
+      "seed": 44,
+      "parametros": 4912357,
+      "best_epoch": 1,
+      "tempo_treino_s": 22.81706210000266,
+      "validacao": {
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.875,
+        "macro_f1": 0.8614718614718615,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.27844104561954736,
+        "n": 160,
+        "inferencia_s": 0.09926839999388903
+      },
+      "sha256_modelo": "c65c747b834cf69ceadf1df31ced23eb2b4b3835006681ac2e10c5346c19d134"
+    },
+    {
+      "modelo": "M2",
+      "seed": 44,
+      "parametros": 926765,
+      "best_epoch": 6,
+      "tempo_treino_s": 91.42049099999713,
+      "validacao": {
+        "accuracy": 0.90625,
+        "balanced_accuracy": 0.90625,
+        "macro_f1": 0.90445736214918,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            31,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.32329259886173534,
+        "n": 160,
+        "inferencia_s": 0.37036479999369476
+      },
+      "sha256_modelo": "a9899f0c7e3d1d13cad409924d6cdcdade3fedf69c428c19dc7d0687e9f6512c"
+    },
+    {
+      "modelo": "M3",
+      "seed": 44,
+      "parametros": 926765,
+      "best_epoch": 12,
+      "tempo_treino_s": 175.00732239999343,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 9.338154670786025e-05,
+        "n": 160,
+        "inferencia_s": 0.3661968000087654
+      },
+      "sha256_modelo": "332a9731af7cb19f64f8cb8268cd67da72a6964140d33e5c71cc984db6cf70c4"
+    },
+    {
+      "modelo": "M4",
+      "seed": 44,
+      "parametros": 926765,
+      "best_epoch": 30,
+      "tempo_treino_s": 470.93988979999267,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.4466023999149911,
+        "n": 160,
+        "inferencia_s": 0.3794817000016337
+      },
+      "sha256_modelo": "4b9f5a16fe6f126766ce421fe6825d5bcebd98a2a9a64886d254704c22a0e5a5"
+    },
+    {
+      "modelo": "M0A",
+      "seed": 45,
+      "features": 64,
+      "parametros": null,
+      "tempo_treino_s": 0.4289892999950098,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.038679399993270636
+      },
+      "sha256_modelo": "0c21400b4e9afdd0eadec6b5d79a370375f6572a9c13fe32ef96b0895d335b58"
+    },
+    {
+      "modelo": "M0B",
+      "seed": 45,
+      "features": 11,
+      "parametros": null,
+      "tempo_treino_s": 0.48042229999555275,
+      "validacao": {
+        "accuracy": 0.7875,
+        "balanced_accuracy": 0.7875,
+        "macro_f1": 0.7215989684074791,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            30,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.05003040000156034
+      },
+      "sha256_modelo": "52a4f0383d40c194b341226985797fb0aef47f99f05836666635e6f03736d2e3"
+    },
+    {
+      "modelo": "M1",
+      "seed": 45,
+      "parametros": 4912357,
+      "best_epoch": 1,
+      "tempo_treino_s": 22.20669709998765,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.05085788746364415,
+        "n": 160,
+        "inferencia_s": 0.10349569999380037
+      },
+      "sha256_modelo": "cbef7b94b0857283ce74a5e09457b50aa940e6fe1823ce45ad189cff32dc3217"
+    },
+    {
+      "modelo": "M2",
+      "seed": 45,
+      "parametros": 926765,
+      "best_epoch": 1,
+      "tempo_treino_s": 49.80712470000435,
+      "validacao": {
+        "accuracy": 0.55,
+        "balanced_accuracy": 0.55,
+        "macro_f1": 0.4796902918403812,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            27,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 2.8901096956804393,
+        "n": 160,
+        "inferencia_s": 0.3685591999965254
+      },
+      "sha256_modelo": "0495801a2272f573e185ef117c920e3d53c264fb600b6faa2f3501ede1999d1e"
+    },
+    {
+      "modelo": "M3",
+      "seed": 45,
+      "parametros": 926765,
+      "best_epoch": 8,
+      "tempo_treino_s": 125.8283012000029,
+      "validacao": {
+        "accuracy": 0.8625,
+        "balanced_accuracy": 0.8625,
+        "macro_f1": 0.8550432770189691,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            15,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            27,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.3409543111920357,
+        "n": 160,
+        "inferencia_s": 0.3636687999969581
+      },
+      "sha256_modelo": "368732436bf87bde3ec28b7b340a0ba16d88a03f127cdf0b81ed029969f9ce08"
+    },
+    {
+      "modelo": "M4",
+      "seed": 45,
+      "parametros": 926765,
+      "best_epoch": 2,
+      "tempo_treino_s": 275.55012830000487,
+      "validacao": {
+        "accuracy": 0.8875,
+        "balanced_accuracy": 0.8875,
+        "macro_f1": 0.8778366914103923,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.20860744146630167,
+        "n": 160,
+        "inferencia_s": 0.43234540001139976
+      },
+      "sha256_modelo": "59b720ad3fd06c5cbe34be4959dc2b4dc6b50a4ebcf4aba66805dcec4f4358fd"
+    },
+    {
+      "modelo": "M0A",
+      "seed": 46,
+      "features": 64,
+      "parametros": null,
+      "tempo_treino_s": 0.4379853999998886,
+      "validacao": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.7333333333333333,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.04827800000202842
+      },
+      "sha256_modelo": "64336423a367de55ce4c2b3b1f0ee4ea3663548b0c61d329cdf25ff7d216e261"
+    },
+    {
+      "modelo": "M0B",
+      "seed": 46,
+      "features": 11,
+      "parametros": null,
+      "tempo_treino_s": 0.5055176000023494,
+      "validacao": {
+        "accuracy": 0.79375,
+        "balanced_accuracy": 0.79375,
+        "macro_f1": 0.7274493927125507,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            31,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": null,
+        "n": 160,
+        "inferencia_s": 0.0500222999980906
+      },
+      "sha256_modelo": "c82b0a62fd46b94daf1e0b8a0ef072503b3c286d67af439ddfb3e137e65b13c2"
+    },
+    {
+      "modelo": "M1",
+      "seed": 46,
+      "parametros": 4912357,
+      "best_epoch": 30,
+      "tempo_treino_s": 128.4834908000048,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.008471514674602077,
+        "n": 160,
+        "inferencia_s": 0.10288020000734832
+      },
+      "sha256_modelo": "a348d47fd03f84f40dc643a031f4f26cb9bce732a11fbdcb9e799614b0ddf69f"
+    },
+    {
+      "modelo": "M2",
+      "seed": 46,
+      "parametros": 926765,
+      "best_epoch": 2,
+      "tempo_treino_s": 58.49223630000779,
+      "validacao": {
+        "accuracy": 0.65625,
+        "balanced_accuracy": 0.65625,
+        "macro_f1": 0.5974125473994549,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 1.1861195188947022,
+        "n": 160,
+        "inferencia_s": 0.3641090999881271
+      },
+      "sha256_modelo": "e1520787c4924919fc82941b52ac8f3226dd9afcca5c71d899e275fc3fe1160e"
+    },
+    {
+      "modelo": "M3",
+      "seed": 46,
+      "parametros": 926765,
+      "best_epoch": 5,
+      "tempo_treino_s": 83.4573606000049,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.1444430141709745,
+        "n": 160,
+        "inferencia_s": 0.4370354000129737
+      },
+      "sha256_modelo": "0efcafbfc0cda6546d6451912264c187154e7f5b2f3925c5aae1f17375b406c7"
+    },
+    {
+      "modelo": "M4",
+      "seed": 46,
+      "parametros": 926765,
+      "best_epoch": 2,
+      "tempo_treino_s": 275.11345010000514,
+      "validacao": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "loss": 0.018795188900548966,
+        "n": 160,
+        "inferencia_s": 0.3872292999876663
+      },
+      "sha256_modelo": "aa471d2e64ceb378e075c6b6a20a4520eba4068b3dc3bd3a12b92f5746107aac"
+    }
+  ]
+}

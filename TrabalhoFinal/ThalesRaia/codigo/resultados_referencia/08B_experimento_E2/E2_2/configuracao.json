@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "modelos": [
+    "M0A",
+    "M0B",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "epochs": 30,
+  "patience": 5,
+  "batch": 8,
+  "lr": 0.001,
+  "ae_epochs": 15,
+  "trees": 200,
+  "threads": 4,
+  "protocolo": "E2_2",
+  "manifestos": {
+    "treino": "cb0fe3976a44a57b4e1b95ea0d4e4a782dc617b3180803d1fef88503d9c97d4e",
+    "validacao": "2d1af49b412b1375fd0ac28f1983f05ce81a15177cdfe27e4d9526de07e11bdf",
+    "teste": "cc4a3caaf635c6195666cbef543c87fe7b0aa1a0cb8a808808dce3171fd9165e",
+    "teste_referencia": "21863bb4f9e513dbb3abeedeaf2a971d8687cb4207778c87f23d0e49fab8cc94"
+  },
+  "codigo": {
+    "08b_experimento_e2.py": "9b3fa3b6d56c24dee95bc6c3dbe689faaf389f5de3d68da07a19683dcf7036f6",
+    "07B_dataset.py": "b7efb4434363cc6e173c0a0800287283640ef12ba0843203bbbac3a28a1af5dc",
+    "07C_modelos.py": "51cbf1ab7c925745e6ec8cc617f5706cba5c2ac90ff1fc81271b15e03c3d70c4",
+    "07D_treinamento.py": "337cc41e4df33cb22d93a9225369debfe135e31d1d09a835ebfe66f0439e3832"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": "OK",
+  "seed": 42,
+  "excluidas": [
+    600,
+    740,
+    1350,
+    1540,
+    1720,
+    1770,
+    2190
+  ],
+  "mantida": 1160,
+  "D0": 2240,
+  "D1": 2233,
+  "treino_D1": 1593,
+  "avaliacao_inalterada": true,
+  "indices_preservados": true,
+  "sha256_fontes": {
+    "06_Resultados\\06E2_particionamento_dataset\\manifesto_dataset.csv": "1f98623abc38d4fe7cb2107e2340b44bc68c49a0342f09d03aab5a6bfc8e1b70",
+    "06_Resultados\\06E3_geracao_dataset_definitivo\\manifesto_gerado.csv": "b81e4b88770472fd996b6125e7aa57eb670e566dcfee200ab7949fe775060118",
+    "06_Resultados\\06E6_triagem_rotulos\\revisao_manual.csv": "c40694610712126ef86c6a711019fb40d6e5d86c493546eb3649afe707d4a986"
+  },
+  "sha256_saidas": {
+    "decisoes_curadoria": "903a7a10bbb094906e6642772dc4707b54c72d6ad88e50b7982d566b7117f619",
+    "manifesto_D0": "b81e4b88770472fd996b6125e7aa57eb670e566dcfee200ab7949fe775060118",
+    "manifesto_D1": "c8455ef238f1cc2d719efba8b21761e64a6d804da3c28dfff4f661e942d54929",
+    "protocolos_D0": "a95232c21dc75d0b4122dd5e7fe152fa6006d9280bde9d7c513c82cd3730983d",
+    "protocolos_D1": "9cad813c2a62d41bc277cb7279a571888b11ec3cd26800bf90d3743a90a24be5",
+    "eficiencia_amostral_D0": "89a9ba4197849b1d6f77a62afccbb76114b9b895e00a138b0611e0deaea68489",
+    "eficiencia_amostral_D1": "eab33cda886d78813052304a3321cff468b45ef68f4e8480c501734a3e0e5b61",
+    "resumo_D0": "1099b239a38aaf99e8be67864b9a9cd3693f37445f7a5f526d1c1dcc05059981",
+    "resumo_D1": "70e66d81185f5f6d30859928ad6871f771e6811804bc64e5eb448bd626de8d41",
+    "resumo_protocolos_D0": "92c65448d23e29633ad98af379cf014fdcd38025bcca8e47b715d58f2e3b410e",
+    "resumo_protocolos_D1": "49f06728b1de202fdd89214f7e4b6002c99ce4d64b34c18ecc1ce647bc170bca"
+  },
+  "X_acessado": false
+}
