@@ -1,0 +1,40 @@
+# Paths are relative to this folder.
+data_path: dados/mu200
+results_dir: resultados
+
+dataset:
+  rings_col: trig_L2_calo_rings
+  et_col: trig_L2_calo_et
+  eta_col: trig_L2_calo_eta
+  label_col: target
+  id_col: id
+  background_col: bkg_provenance
+  background_values: [JZ0, JZ1, JZ2, JZ3]
+  signal_cuts: [mc_isTruthElectronFromZ, el_lhmedium]
+  background_vetoes: [mc_isTruthElectronAny, el_lhvloose]
+
+training:
+  max_epochs: 300
+  batch_size: 1024
+  learning_rate: 0.001
+  patience: 25
+  n_splits: 5
+  n_inits: 5
+  seed: 512
+
+# Reference detection probabilities, integrated over the phase space.
+operating_points:
+  tight: 0.9958
+  medium: 0.9976
+  loose: 0.9980
+  very_loose: 0.9984
+
+# Per-model overrides of the training block.
+models:
+  mlp_rings: {}
+  mlp: {}
+  kan: {}
+  cnn1d: {n_inits: 2}
+  ftt: {n_inits: 2}
+
+regions: [barrel, crack]
