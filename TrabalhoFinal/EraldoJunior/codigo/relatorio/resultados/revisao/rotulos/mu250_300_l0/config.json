@@ -1,0 +1,306 @@
+{
+  "sig": [
+    "data/zee/mu250/*.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu250/*.NTUPLE.root"
+  ],
+  "test_sig": [
+    "data/zee/mu300/*.NTUPLE.root"
+  ],
+  "test_bkg": [
+    "data/jets/mu300/*.NTUPLE.root"
+  ],
+  "rings": "l0",
+  "out": "results/revisao/rotulos/mu250_300_l0",
+  "models": [
+    "baseline_l001",
+    "baseline_l010",
+    "baseline_l100",
+    "deep_reg_l001",
+    "deep_reg_l010",
+    "deep_reg_l100",
+    "ae_l001",
+    "ae_l010",
+    "ae_l100",
+    "ae_ft_l001",
+    "ae_ft_l010",
+    "ae_ft_l100"
+  ],
+  "folds": 5,
+  "repeats": 3,
+  "inits": 3,
+  "max_epochs": 300,
+  "patience": 25,
+  "et_min": 15.0,
+  "seed": 0,
+  "n_sig": 7317,
+  "n_bkg": 3871,
+  "n_test": 3753,
+  "mu_dev": 259.4794921875,
+  "mu_test": 311.6397399902344,
+  "grid_config": "configs/grid/mu250_300_l0.toml",
+  "chosen": {
+    "baseline_l001": "",
+    "baseline_l010": "",
+    "baseline_l100": "",
+    "deep_reg_l001": "",
+    "deep_reg_l010": "",
+    "deep_reg_l100": "",
+    "ae_l001": "",
+    "ae_l010": "",
+    "ae_l100": "",
+    "ae_ft_l001": "",
+    "ae_ft_l010": "",
+    "ae_ft_l100": ""
+  },
+  "rule": "variantes fixas, sem escolha",
+  "env": {
+    "host": "maquina2",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 20,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "fb90e14",
+    "argv": [
+      "scripts/variantes.py",
+      "--cond",
+      "configs/grid/mu250_300_l0.toml",
+      "--variants",
+      "configs/revisao/rotulos.toml",
+      "--out",
+      "results/revisao/rotulos/mu250_300_l0",
+      "--workers",
+      "20"
+    ]
+  },
+  "variants_config": "configs/revisao/rotulos.toml",
+  "variants": {
+    "baseline_l001": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "model": "baseline",
+      "combo": "",
+      "label_frac": 0.01
+    },
+    "baseline_l010": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "model": "baseline",
+      "combo": "",
+      "label_frac": 0.1
+    },
+    "baseline_l100": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "model": "baseline",
+      "combo": "",
+      "label_frac": 1.0
+    },
+    "deep_reg_l001": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0001,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "model": "deep_reg",
+      "combo": "",
+      "label_frac": 0.01
+    },
+    "deep_reg_l010": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0001,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "model": "deep_reg",
+      "combo": "",
+      "label_frac": 0.1
+    },
+    "deep_reg_l100": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0001,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "model": "deep_reg",
+      "combo": "",
+      "label_frac": 1.0
+    },
+    "ae_l001": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": true
+      },
+      "model": "ae",
+      "combo": "",
+      "label_frac": 0.01
+    },
+    "ae_l010": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": true
+      },
+      "model": "ae",
+      "combo": "",
+      "label_frac": 0.1
+    },
+    "ae_l100": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": true
+      },
+      "model": "ae",
+      "combo": "",
+      "label_frac": 1.0
+    },
+    "ae_ft_l001": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": false
+      },
+      "model": "ae_ft",
+      "combo": "",
+      "label_frac": 0.01
+    },
+    "ae_ft_l010": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": false
+      },
+      "model": "ae_ft",
+      "combo": "",
+      "label_frac": 0.1
+    },
+    "ae_ft_l100": {
+      "kind": "ae",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 8,
+        "head": [
+          16
+        ],
+        "freeze": false
+      },
+      "model": "ae_ft",
+      "combo": "",
+      "label_frac": 1.0
+    }
+  }
+}

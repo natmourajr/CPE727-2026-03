@@ -1,0 +1,44 @@
+{
+  "sig": [
+    "data/zee/mu250/*.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu250/*.NTUPLE.root"
+  ],
+  "test_sig": [
+    "data/zee/mu300/*.NTUPLE.root"
+  ],
+  "test_bkg": [
+    "data/jets/mu300/*.NTUPLE.root"
+  ],
+  "rings": "std",
+  "out": "results/eda/mu250_300",
+  "models": [
+    "logreg",
+    "cut_reta",
+    "cut_rhad",
+    "cut_eratio"
+  ],
+  "folds": 5,
+  "repeats": 3,
+  "inits": 1,
+  "max_epochs": null,
+  "patience": null,
+  "et_min": 15.0,
+  "seed": 0,
+  "n_sig": 7317,
+  "n_bkg": 3871,
+  "n_test": 3753,
+  "mu_dev": 259.4794921875,
+  "mu_test": 311.6397399902344,
+  "grid_config": "configs/grid/mu250_300.toml",
+  "chosen": {
+    "logreg": "",
+    "cut_reta": "",
+    "cut_rhad": "",
+    "cut_eratio": ""
+  },
+  "rule": "referência (sem grade de rede)",
+  "eda_config": "configs/eda.toml",
+  "subsample": null
+}

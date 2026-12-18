@@ -1,0 +1,11 @@
+mu0_l0: bootstrap 20/200 (53 s)
+mu0_l0: bootstrap 40/200 (94 s)
+mu0_l0: bootstrap 60/200 (135 s)
+mu0_l0: bootstrap 80/200 (176 s)
+mu0_l0: bootstrap 100/200 (216 s)
+mu0_l0: bootstrap 120/200 (256 s)
+mu0_l0: bootstrap 140/200 (297 s)
+mu0_l0: bootstrap 160/200 (338 s)
+mu0_l0: bootstrap 180/200 (378 s)
+mu0_l0: bootstrap 200/200 (419 s)
+== mu0_l0: 419 s

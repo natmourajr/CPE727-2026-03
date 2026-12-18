@@ -1,0 +1,352 @@
+{
+  "rule": "regra do um erro-padrão (ESL §7.10): parte da combinação de maior SP máximo médio de validação; as com média ≥ média_melhor − 1.0·EP_melhor (EP = desvio entre folds / √k) contam como empate e, entre elas, vence a de menos parâmetros (total); persistindo, a de maior média",
+  "tie_se": 1.0,
+  "models": {
+    "baseline": {
+      "combo": "hidden=5 lr=0.01 batch=128",
+      "hp": {
+        "lr": 0.01,
+        "batch": 128,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "n_params": 511,
+      "sp_val_mean": 0.8882498736654387,
+      "sp_val_sd": 0.010587667674845511,
+      "is_fixed": false,
+      "top_combo": "hidden=5 lr=0.01 batch=128",
+      "top_hp": {
+        "lr": 0.01,
+        "batch": 128,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "top_n_params": 511,
+      "top_sp_val": 0.8882498736654387,
+      "top_sd": 0.010587667674845511,
+      "top_is_fixed": false,
+      "same": true,
+      "top_se": 0.004734948928826341,
+      "threshold": 0.8835149247366124,
+      "tied": [
+        "hidden=5 lr=0.001 batch=64",
+        "hidden=5 lr=0.001 batch=128",
+        "hidden=5 lr=0.003 batch=64",
+        "hidden=5 lr=0.003 batch=128",
+        "hidden=5 lr=0.003 batch=256",
+        "hidden=5 lr=0.01 batch=64",
+        "hidden=5 lr=0.01 batch=128",
+        "hidden=5 lr=0.01 batch=256",
+        "hidden=5 lr=0.01 batch=1024"
+      ],
+      "fixed_combo": "hidden=5 lr=0.001 batch=1024",
+      "fixed_sp_val_mean": 0.8400529761643545,
+      "fixed_sp_val_sd": 0.017536050749006445
+    },
+    "baseline_bn": {
+      "combo": "hidden=5 batchnorm=True lr=0.001 batch=64",
+      "hp": {
+        "lr": 0.001,
+        "batch": 64,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": true,
+        "hidden": [
+          5
+        ]
+      },
+      "n_params": 521,
+      "sp_val_mean": 0.8911630387332388,
+      "sp_val_sd": 0.010606291765493986,
+      "is_fixed": false,
+      "top_combo": "hidden=5 batchnorm=True lr=0.001 batch=64",
+      "top_hp": {
+        "lr": 0.001,
+        "batch": 64,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": true,
+        "hidden": [
+          5
+        ]
+      },
+      "top_n_params": 521,
+      "top_sp_val": 0.8911630387332388,
+      "top_sd": 0.010606291765493986,
+      "top_is_fixed": false,
+      "same": true,
+      "top_se": 0.004743277875368162,
+      "threshold": 0.8864197608578706,
+      "tied": [
+        "hidden=5 batchnorm=True lr=0.0003 batch=64",
+        "hidden=5 batchnorm=True lr=0.0003 batch=128",
+        "hidden=5 batchnorm=True lr=0.0003 batch=256",
+        "hidden=5 batchnorm=True lr=0.001 batch=64",
+        "hidden=5 batchnorm=True lr=0.001 batch=128",
+        "hidden=5 batchnorm=True lr=0.001 batch=256",
+        "hidden=5 batchnorm=True lr=0.001 batch=1024",
+        "hidden=5 batchnorm=True lr=0.003 batch=64",
+        "hidden=5 batchnorm=True lr=0.003 batch=128",
+        "hidden=5 batchnorm=True lr=0.003 batch=256",
+        "hidden=5 batchnorm=True lr=0.003 batch=1024",
+        "hidden=5 batchnorm=True lr=0.01 batch=64",
+        "hidden=5 batchnorm=True lr=0.01 batch=128",
+        "hidden=5 batchnorm=True lr=0.01 batch=256",
+        "hidden=5 batchnorm=True lr=0.01 batch=1024"
+      ],
+      "fixed_combo": "hidden=5 batchnorm=True lr=0.001 batch=1024",
+      "fixed_sp_val_mean": 0.8865273275695877,
+      "fixed_sp_val_sd": 0.013332210443160117
+    },
+    "deep": {
+      "combo": "hidden=128-64-32 lr=0.001 batch=64",
+      "hp": {
+        "lr": 0.001,
+        "batch": 64,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "n_params": 23297,
+      "sp_val_mean": 0.8961740131404727,
+      "sp_val_sd": 0.0071621795467132566,
+      "is_fixed": false,
+      "top_combo": "hidden=512-256-128 lr=0.001 batch=64",
+      "top_hp": {
+        "lr": 0.001,
+        "batch": 64,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          512,
+          256,
+          128
+        ]
+      },
+      "top_n_params": 216065,
+      "top_sp_val": 0.8976670909165574,
+      "top_sd": 0.006943518684792292,
+      "top_is_fixed": false,
+      "same": false,
+      "top_se": 0.0031052359564471,
+      "threshold": 0.8945618549601103,
+      "tied": [
+        "hidden=128-64-32 lr=0.001 batch=64",
+        "hidden=128-64-32 lr=0.001 batch=256",
+        "hidden=256-128-64 lr=0.001 batch=64",
+        "hidden=256-128-64 lr=0.001 batch=128",
+        "hidden=512-256-128 lr=0.0003 batch=64",
+        "hidden=512-256-128 lr=0.0003 batch=128",
+        "hidden=512-256-128 lr=0.001 batch=64",
+        "hidden=512-256-128 lr=0.001 batch=128",
+        "hidden=512-256-128 lr=0.001 batch=256"
+      ],
+      "fixed_combo": "hidden=128-64-32 lr=0.001 batch=1024",
+      "fixed_sp_val_mean": 0.8895638518354989,
+      "fixed_sp_val_sd": 0.010857152915735744
+    },
+    "deep_reg": {
+      "combo": "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+      "hp": {
+        "lr": 0.003,
+        "batch": 256,
+        "weight_decay": 0.01,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          32,
+          16
+        ]
+      },
+      "n_params": 3873,
+      "sp_val_mean": 0.9016085791709744,
+      "sp_val_sd": 0.008242519920669857,
+      "is_fixed": false,
+      "top_combo": "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+      "top_hp": {
+        "lr": 0.003,
+        "batch": 256,
+        "weight_decay": 0.01,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          32,
+          16
+        ]
+      },
+      "top_n_params": 3873,
+      "top_sp_val": 0.9016085791709744,
+      "top_sd": 0.008242519920669857,
+      "top_is_fixed": false,
+      "same": true,
+      "top_se": 0.0036861669697027945,
+      "threshold": 0.8979224122012716,
+      "tied": [
+        "hidden=32-16 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=32-16 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=32-16 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=32-16 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=1024",
+        "hidden=32-16 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=32-16 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=1024",
+        "hidden=64-32 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.003 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.1 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0 lr=0.001 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.003 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.003 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=256-128-64 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.1 weight_decay=0.01 lr=0.003 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.3 weight_decay=0 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.3 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.3 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0 lr=0.001 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.0001 lr=0.001 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.001 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.001 lr=0.003 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=256",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.001 batch=1024",
+        "hidden=512-256-128 batchnorm=True dropout=0.5 weight_decay=0.01 lr=0.003 batch=1024"
+      ],
+      "fixed_combo": "hidden=128-64-32 batchnorm=True dropout=0.3 weight_decay=0.0001 lr=0.001 batch=1024",
+      "fixed_sp_val_mean": 0.8978612045829972,
+      "fixed_sp_val_sd": 0.007913979691944044
+    },
+    "ae": {
+      "combo": "encoder=64-32 latent=16 head=64-32 freeze=True",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          64,
+          32
+        ],
+        "latent": 16,
+        "head": [
+          64,
+          32
+        ],
+        "freeze": true
+      },
+      "n_params": 12273,
+      "sp_val_mean": 0.8744013973936106,
+      "sp_val_sd": 0.015043900953137151,
+      "is_fixed": false,
+      "top_combo": "encoder=256-128 latent=64 head=64-32 freeze=True",
+      "top_hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "encoder": [
+          256,
+          128
+        ],
+        "latent": 64,
+        "head": [
+          64,
+          32
+        ],
+        "freeze": true
+      },
+      "top_n_params": 73281,
+      "top_sp_val": 0.8799664693708147,
+      "top_sd": 0.015332683989986528,
+      "top_is_fixed": false,
+      "same": false,
+      "top_se": 0.006856984735826516,
+      "threshold": 0.8731094846349882,
+      "tied": [
+        "encoder=64-32 latent=16 head=64-32 freeze=True",
+        "encoder=64-32 latent=64 head=64-32 freeze=True",
+        "encoder=128-64 latent=16 head=64-32 freeze=True",
+        "encoder=128-64 latent=32 head=32-16 freeze=True",
+        "encoder=128-64 latent=32 head=64-32 freeze=True",
+        "encoder=128-64 latent=64 head=64-32 freeze=True",
+        "encoder=256-128 latent=8 head=64-32 freeze=True",
+        "encoder=256-128 latent=16 head=64-32 freeze=True",
+        "encoder=256-128 latent=32 head=64-32 freeze=True",
+        "encoder=256-128 latent=64 head=32-16 freeze=True",
+        "encoder=256-128 latent=64 head=64-32 freeze=True"
+      ],
+      "fixed_combo": "encoder=64-32 latent=8 head=16 freeze=True",
+      "fixed_sp_val_mean": 0.8351057153245056,
+      "fixed_sp_val_sd": 0.015866462030342806
+    }
+  }
+}

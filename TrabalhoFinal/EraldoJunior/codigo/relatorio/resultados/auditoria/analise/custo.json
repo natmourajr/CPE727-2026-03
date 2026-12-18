@@ -1,0 +1,80 @@
+{
+  "env": {
+    "host": "maquina3",
+    "cpu": "Intel(R) Xeon(R) CPU           E5620  @ 2.40GHz",
+    "cpus": 16,
+    "workers": 1,
+    "nice": 10,
+    "python": "3.12.15",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "579d794",
+    "argv": [
+      "scripts/auditoria_referencias.py",
+      "custo"
+    ]
+  },
+  "rows": [
+    {
+      "cond": "mu0",
+      "params": {
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.05,
+        "max_iter": 1000
+      },
+      "n_trees": 1000,
+      "nodes": 29000,
+      "leaves": 15000,
+      "mean_leaf_depth": 5.496333333333333,
+      "comparisons_per_candidate": 5496.333333333333,
+      "sklearn_lote1_us": 27534.6415,
+      "sklearn_lote1024_us_por_roi": 115.17782373046875
+    },
+    {
+      "cond": "mu0_l0",
+      "params": {
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.1,
+        "max_iter": 300
+      },
+      "n_trees": 300,
+      "nodes": 33736,
+      "leaves": 17018,
+      "mean_leaf_depth": 13.760467033734662,
+      "comparisons_per_candidate": 4128.140110120398,
+      "sklearn_lote1_us": 8507.0415,
+      "sklearn_lote1024_us_por_roi": 57.19183642578125
+    },
+    {
+      "cond": "mu250_300",
+      "params": {
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.1,
+        "max_iter": 1000
+      },
+      "n_trees": 1000,
+      "nodes": 49446,
+      "leaves": 25223,
+      "mean_leaf_depth": 6.701768422098854,
+      "comparisons_per_candidate": 6701.768422098854,
+      "sklearn_lote1_us": 27135.6545,
+      "sklearn_lote1024_us_por_roi": 127.28485595703125
+    },
+    {
+      "cond": "mu250_300_l0",
+      "params": {
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.1,
+        "max_iter": 1000
+      },
+      "n_trees": 1000,
+      "nodes": 51174,
+      "leaves": 26087,
+      "mean_leaf_depth": 6.5311649254785475,
+      "comparisons_per_candidate": 6531.164925478548,
+      "sklearn_lote1_us": 27512.6455,
+      "sklearn_lote1024_us_por_roi": 126.08917236328125
+    }
+  ]
+}

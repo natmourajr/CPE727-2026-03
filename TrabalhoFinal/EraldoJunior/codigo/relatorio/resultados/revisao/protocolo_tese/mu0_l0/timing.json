@@ -1,0 +1,35 @@
+{
+  "env": {
+    "host": "maquina1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 36,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "579d794",
+    "argv": [
+      "scripts/variantes.py",
+      "--cond",
+      "configs/grid/mu0_l0.toml",
+      "--variants",
+      "configs/revisao/protocolo_tese.toml",
+      "--out",
+      "results/revisao/protocolo_tese/mu0_l0",
+      "--workers",
+      "36"
+    ]
+  },
+  "load_s": 3.2014498710632324,
+  "train_s": 3381.853093624115,
+  "protocol": {
+    "folds": 5,
+    "inits": 10,
+    "repeats": 3,
+    "max_epochs": 5000,
+    "patience": 5000
+  },
+  "n_variants": 3
+}

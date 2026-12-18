@@ -1,0 +1,128 @@
+{
+  "sig": [
+    "data/zee/mu0/*.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu0/*.NTUPLE.root"
+  ],
+  "test_sig": null,
+  "test_bkg": null,
+  "rings": "l0",
+  "out": "results/revisao/curvas/mu0_l0",
+  "models": [
+    "baseline",
+    "baseline_bn",
+    "deep",
+    "deep_reg"
+  ],
+  "folds": 5,
+  "repeats": 1,
+  "inits": 1,
+  "max_epochs": 300,
+  "patience": 300,
+  "et_min": 15.0,
+  "seed": 0,
+  "n_sig": 7696,
+  "n_bkg": 3921,
+  "n_test": 2324,
+  "mu_dev": 0.0,
+  "mu_test": 0.0,
+  "grid_config": "configs/grid/mu0_l0.toml",
+  "chosen": {
+    "baseline": "",
+    "baseline_bn": "",
+    "deep": "",
+    "deep_reg": ""
+  },
+  "rule": "variantes fixas, sem escolha",
+  "env": {
+    "host": "maquina1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 36,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "fb90e14",
+    "argv": [
+      "scripts/variantes.py",
+      "--cond",
+      "configs/grid/mu0_l0.toml",
+      "--variants",
+      "configs/revisao/curvas.toml",
+      "--out",
+      "results/revisao/curvas/mu0_l0",
+      "--workers",
+      "36"
+    ]
+  },
+  "variants_config": "configs/revisao/curvas.toml",
+  "variants": {
+    "baseline": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          5
+        ]
+      },
+      "model": "baseline",
+      "combo": ""
+    },
+    "baseline_bn": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": true,
+        "hidden": [
+          5
+        ]
+      },
+      "model": "baseline_bn",
+      "combo": ""
+    },
+    "deep": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0,
+        "dropout": 0.0,
+        "batchnorm": false,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "model": "deep",
+      "combo": ""
+    },
+    "deep_reg": {
+      "kind": "mlp",
+      "hp": {
+        "lr": 0.001,
+        "batch": 1024,
+        "weight_decay": 0.0001,
+        "dropout": 0.3,
+        "batchnorm": true,
+        "hidden": [
+          128,
+          64,
+          32
+        ]
+      },
+      "model": "deep_reg",
+      "combo": ""
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "config": {
+    "rings": "l0",
+    "out": "results/adabn_l0",
+    "folds": 5,
+    "inits": 3,
+    "et_min": 15.0,
+    "seed": 0
+  },
+  "rows": [
+    {
+      "fold": 0,
+      "variant": "original",
+      "sp_max": 0.358690828869487,
+      "tight_pd": 0.0,
+      "tight_pf": 0.0
+    },
+    {
+      "fold": 0,
+      "variant": "adabn_mu250",
+      "sp_max": 0.7133523711520272,
+      "tight_pd": 0.4356880359330339,
+      "tight_pf": 0.1388036809815951
+    },
+    {
+      "fold": 0,
+      "variant": "adabn_mu300",
+      "sp_max": 0.7226199767410854,
+      "tight_pd": 0.5692119232339731,
+      "tight_pf": 0.19478527607361965
+    },
+    {
+      "fold": 1,
+      "variant": "original",
+      "sp_max": 0.3408870698728117,
+      "tight_pd": 0.0,
+      "tight_pf": 0.0
+    },
+    {
+      "fold": 1,
+      "variant": "adabn_mu250",
+      "sp_max": 0.7263129339495962,
+      "tight_pd": 0.39363005308289095,
+      "tight_pf": 0.1058282208588957
+    },
+    {
+      "fold": 1,
+      "variant": "adabn_mu300",
+      "sp_max": 0.7300038796104629,
+      "tight_pd": 0.5365455287872601,
+      "tight_pf": 0.15874233128834356
+    },
+    {
+      "fold": 2,
+      "variant": "original",
+      "sp_max": 0.39441377646234455,
+      "tight_pd": 0.0,
+      "tight_pf": 0.0
+    },
+    {
+      "fold": 2,
+      "variant": "adabn_mu250",
+      "sp_max": 0.7328232086886732,
+      "tight_pd": 0.4189465087790935,
+      "tight_pf": 0.1196319018404908
+    },
+    {
+      "fold": 2,
+      "variant": "adabn_mu300",
+      "sp_max": 0.738359198636846,
+      "tight_pd": 0.5634953042057983,
+      "tight_pf": 0.16947852760736196
+    },
+    {
+      "fold": 3,
+      "variant": "original",
+      "sp_max": 0.4304841851199614,
+      "tight_pd": 0.0,
+      "tight_pf": 0.0
+    },
+    {
+      "fold": 3,
+      "variant": "adabn_mu250",
+      "sp_max": 0.7165137115074913,
+      "tight_pd": 0.43119640669661086,
+      "tight_pf": 0.12960122699386503
+    },
+    {
+      "fold": 3,
+      "variant": "adabn_mu300",
+      "sp_max": 0.7224599447056288,
+      "tight_pd": 0.5728868926092282,
+      "tight_pf": 0.19171779141104295
+    },
+    {
+      "fold": 4,
+      "variant": "original",
+      "sp_max": 0.596466490474307,
+      "tight_pd": 0.0,
+      "tight_pf": 0.0
+    },
+    {
+      "fold": 4,
+      "variant": "adabn_mu250",
+      "sp_max": 0.7510105065770105,
+      "tight_pd": 0.4524295630869743,
+      "tight_pf": 0.1196319018404908
+    },
+    {
+      "fold": 4,
+      "variant": "adabn_mu300",
+      "sp_max": 0.7464758612115091,
+      "tight_pd": 0.5863617803184974,
+      "tight_pf": 0.16794478527607362
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# Grades de hiperparâmetros do grid search.
+# Cada condição (mu0.toml, mu0_l0.toml, ...) aponta para este arquivo, então as quatro usam as mesmas grades.
+#
+# Combinação = produto cartesiano das listas de [models.<nome>.grid]. O que não está na grade vem de [train]
+# (ou dos padrões do tipo de modelo: dropout 0, sem BatchNorm). [models.<nome>.fixed] é a configuração usada
+# até agora (tfdl.models.MODELS / TRAIN_CFG); ela tem de estar dentro da grade (conferido no código).
+
+[protocol]
+folds = 5            # k-fold estratificado por evento sobre o conjunto de desenvolvimento (= train.run_kfold)
+grid_inits = 1       # fase 1: 1 inicialização por fold
+final_inits = 3      # fase 2: melhor de 3 inicializações por fold (= run_experiments.py)
+max_epochs = 300
+patience = 25
+# Escolha (regra do "um erro-padrão", Hastie, Tibshirani e Friedman, ESL, 2ª ed., §7.10): parte da combinação de
+# maior SP máximo médio de validação; as que têm média ≥ média_melhor − tie_se × EP_melhor, com
+# EP = desvio-padrão entre folds / √k, contam como empate, e entre elas vence a de menos parâmetros (total, incluindo
+# o encoder congelado); persistindo, a de maior média. As duas escolhas (maior média e regra) ficam registradas e,
+# quando diferem, as duas são retreinadas na fase 2.
+tie_se = 1.0
+
+[train]              # = tfdl.train.fit_classifier / TRAIN_CFG quando o hiperparâmetro não está na grade
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+
+[ae_pretrain]        # = padrões de tfdl.train.fit_autoencoder (não entram na grade)
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+# ---- Baseline: arquitetura fixa (reprodução do v0 do Micael); só treino. 3 × 2 = 6
+[models.baseline]
+kind = "mlp"
+[models.baseline.grid]
+hidden = [[5]]
+lr = [3e-4, 1e-3, 3e-3]
+batch = [256, 1024]
+[models.baseline.fixed]
+hidden = [5]
+lr = 1e-3
+batch = 1024
+
+# ---- DeepNN: sem regularização, por definição. 3 × 2 × 2 = 12
+[models.deep]
+kind = "mlp"
+[models.deep.grid]
+hidden = [[64, 32], [128, 64, 32], [256, 128, 64]]
+lr = [3e-4, 1e-3]
+batch = [256, 1024]
+[models.deep.fixed]
+hidden = [128, 64, 32]
+lr = 1e-3
+batch = 1024
+
+# ---- DeepNN + Regul.: BatchNorm sempre; L2 = weight_decay do Adam. 3 × 3 × 3 = 27
+[models.deep_reg]
+kind = "mlp"
+[models.deep_reg.grid]
+hidden = [[64, 32], [128, 64, 32], [256, 128, 64]]
+batchnorm = [true]
+dropout = [0.1, 0.3, 0.5]
+weight_decay = [0.0, 1e-4, 1e-3]
+[models.deep_reg.fixed]
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+
+# ---- AutoEncoder + Classificador: encoder congelado, por definição. 2 × 4 × 2 = 16
+[models.ae]
+kind = "ae"
+[models.ae.grid]
+encoder = [[64, 32], [128, 64]]
+latent = [4, 8, 16, 32]
+head = [[16], [32, 16]]
+freeze = [true]
+[models.ae.fixed]
+encoder = [64, 32]
+latent = 8
+head = [16]
+freeze = true

@@ -1,0 +1,37 @@
+# Curvas de aprendizado no protocolo da tese: perda e SP de treino e de validação por época,
+# até 5000 épocas, como configs/revisao/curvas.toml, com 1 inicialização × 5 folds (repetição 0). Mesmas
+# variantes e treino de protocolo_tese.toml (Xavier uniforme, paciência = 5000). Serve só para mostrar onde cada
+# modelo atinge o melhor SP de validação e se ainda aprende; os números da tabela vêm de protocolo_tese.toml.
+[protocol]
+folds = 5
+inits = 1
+repeats = 1
+max_epochs = 5000
+patience = 5000
+curves = true
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+init = "xavier_uniform"
+
+[ae_pretrain]          # não usado (sem AE); exigido pelo script
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+[variants.baseline]                # 100-5-1, a configuração da tese
+kind = "mlp"
+hidden = [5]
+[variants.deep_reg]                # DeepNN + Regul., a configuração do artigo
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+[variants.baseline_bn]             # se o tempo permitir: a normalização ainda importa com treino longo?
+kind = "mlp"
+hidden = [5]
+batchnorm = true

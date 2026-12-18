@@ -1,0 +1,42 @@
+{
+  "env": {
+    "host": "maquina1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 36,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "4cdcee2",
+    "argv": [
+      "scripts/grid_search.py",
+      "--config",
+      "configs/grid/mu0.toml",
+      "--out",
+      "results/grid/mu0",
+      "--workers",
+      "36",
+      "--phase",
+      "2"
+    ]
+  },
+  "config": "configs/grid/mu0.toml",
+  "protocol": {
+    "folds": 5,
+    "grid_inits": 1,
+    "final_inits": 3,
+    "max_epochs": 300,
+    "patience": 25,
+    "tie_se": 1.0
+  },
+  "ae_pretrain": {
+    "lr": 0.001,
+    "batch": 1024,
+    "max_epochs": 300,
+    "patience": 20
+  },
+  "load_s": 3.6381614208221436,
+  "phase2_s": 94.82744812965393
+}

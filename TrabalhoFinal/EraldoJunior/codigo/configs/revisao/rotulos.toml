@@ -1,0 +1,54 @@
+# Poucos rótulos: o AutoEncoder ajuda quando os rótulos são escassos?
+#
+# Pergunta: a razão de existir de um pré-treino não supervisionado é aproveitar dados sem rótulo (Hinton e
+# Salakhutdinov, 2006; Erhan et al., 2010; Goodfellow et al., 2016, §15.1: o pré-treino tende a ajudar quando há
+# poucos exemplos rotulados). No artigo o AE vê os mesmos dados rotulados que os outros modelos, então a comparação
+# não testa isso. Aqui o classificador vê só 1 %, 10 % ou 100 % dos rótulos do fold de treino; o pré-treino do AE
+# vê o fold inteiro, sem rótulos.
+#
+# Lote: min(1024, nº de exemplos da classe menor), a regra da tese (p. 80). A validação continua com todos os
+# rótulos (é a seleção de modelo do protocolo); isso favorece um pouco os cenários com poucos rótulos, ressalva de
+# Oliver et al. (2018, "Realistic evaluation of deep semi-supervised learning algorithms"), e vale igual para
+# todos os modelos.
+
+label_frac = [0.01, 0.1, 1.0]
+
+[protocol]
+folds = 5
+inits = 3
+repeats = 3
+max_epochs = 300
+patience = 25
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+
+[ae_pretrain]
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+[variants.baseline]
+kind = "mlp"
+hidden = [5]
+[variants.deep_reg]
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+[variants.ae]                        # encoder congelado (o do artigo)
+kind = "ae"
+encoder = [64, 32]
+latent = 8
+head = [16]
+freeze = true
+[variants.ae_ft]                     # encoder com ajuste fino
+kind = "ae"
+encoder = [64, 32]
+latent = 8
+head = [16]
+freeze = false

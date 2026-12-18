@@ -1,0 +1,45 @@
+# Curvas de aprendizado: a regularização reduz o sobreajuste?
+#
+# Pergunta: o artigo diz que a regularização ajuda, mas só se guardava o SP de validação. O sobreajuste aparece
+# como a distância entre o desempenho de treino e o de validação ao longo das épocas (Goodfellow et al., 2016,
+# §5.2 e §7.8, Fig. 7.3). Aqui se grava, a cada época, a perda (BCE) e o SP máximo de treino e de validação.
+#
+# Sem parada antecipada (paciência = máximo de épocas), para ver o que aconteceria depois do ponto em que o
+# protocolo para (Prechelt, 1998, "Early stopping — but when?"). 1 inicialização por fold, folds de sempre.
+# A época em que o protocolo pararia (paciência 25) é calculada depois, a partir da curva de validação.
+
+[protocol]
+folds = 5
+inits = 1
+repeats = 1
+max_epochs = 300
+patience = 300
+curves = true
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+
+[ae_pretrain]
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+[variants.baseline]
+kind = "mlp"
+hidden = [5]
+[variants.baseline_bn]
+kind = "mlp"
+hidden = [5]
+batchnorm = true
+[variants.deep]
+kind = "mlp"
+hidden = [128, 64, 32]
+[variants.deep_reg]
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4

@@ -1,0 +1,46 @@
+# Auditoria dos dados e as referências que faltavam: dummy e gradient boosting (src/tfdl/auditoria.py; scripts/auditoria_referencias.py). Dados, seleção, normalização, divisão, folds e teste: os
+# das condições do grid (grid.load_condition), conferidos contra a rodada original (reference de cada .toml).
+
+[conditions]
+mu0 = "configs/grid/mu0.toml"
+mu0_l0 = "configs/grid/mu0_l0.toml"
+mu250_300 = "configs/grid/mu250_300.toml"
+mu250_300_l0 = "configs/grid/mu250_300_l0.toml"
+
+[protocol]
+folds = 5        # os folds de train.run_kfold (StratifiedGroupKFold, random_state = seed + repetição)
+repeats = 3      # 3 × 5, como na revisão e na análise exploratória: os 15 modelos pareiam com as 15 redes
+seed = 0
+
+# Gradient boosting por histogramas sobre os 100 anéis normalizados (a mesma entrada das redes; árvores não dependem
+# da escala, então não há z-score). class_weight = "balanced" (o análogo do pos_weight das redes), sem o early_stopping
+# interno: a combinação (incluindo max_iter) é escolhida pelo SP máximo de validação de cada fold, como no grid
+# search e na regressão logística. Grade fixada no pedido (passo 0.5, item B), antes de rodar.
+[hgb]
+learning_rate = [0.05, 0.1]
+max_leaf_nodes = [15, 31, 63]
+max_iter = [100, 300, 1000]
+
+[vizinhos]
+k = 5            # vizinhos consultados para achar o mais próximo de outro evento (quase-duplicatas)
+
+[comparisons]
+# Mesmos 15 folds e teste: referências da análise exploratória (regressão logística, cortes) e redes da configuração do artigo
+# (ablação) e ajustada (grid rodada 2).
+eda = "results/eda"
+eda_table = "relatorio/resultados/eda/analise/tabela_modelos.csv"
+fixed = "results/revisao/ablacao"
+tuned = "results/grid_r2"
+boot = 2000
+boot_seed = 12345
+rho = 0.25
+
+[custo]
+n_lote1 = 2000
+n_lote1024 = 50
+mlp = "relatorio/resultados/revisao/analise/custo/custo.json"
+
+[tese]
+# Item C: o protocolo da tese, treinado por scripts/variantes.py com configs/revisao/protocolo_tese.toml
+root = "results/revisao/protocolo_tese"
+curves = "results/revisao/protocolo_tese_curvas"

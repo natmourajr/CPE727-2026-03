@@ -1,0 +1,36 @@
+{
+  "env": {
+    "host": "maquina2",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 20,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "579d794",
+    "argv": [
+      "scripts/variantes.py",
+      "--cond",
+      "configs/grid/mu250_300.toml",
+      "--variants",
+      "configs/revisao/protocolo_tese_curvas.toml",
+      "--out",
+      "results/revisao/protocolo_tese_curvas/mu250_300",
+      "--workers",
+      "20"
+    ]
+  },
+  "load_s": 1.0994117259979248,
+  "train_s": 343.30335879325867,
+  "protocol": {
+    "folds": 5,
+    "inits": 1,
+    "repeats": 1,
+    "max_epochs": 5000,
+    "patience": 5000,
+    "curves": true
+  },
+  "n_variants": 3
+}

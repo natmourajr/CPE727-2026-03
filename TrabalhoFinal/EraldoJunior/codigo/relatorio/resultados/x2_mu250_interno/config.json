@@ -1,0 +1,45 @@
+{
+  "sig": [
+    "data/zee/mu250/zee_0000.NTUPLE.root",
+    "data/zee/mu250/zee_0001.NTUPLE.root",
+    "data/zee/mu250/zee_0002.NTUPLE.root",
+    "data/zee/mu250/zee_0003.NTUPLE.root",
+    "data/zee/mu250/zee_0004.NTUPLE.root",
+    "data/zee/mu250/zee_0005.NTUPLE.root",
+    "data/zee/mu250/zee_0006.NTUPLE.root",
+    "data/zee/mu250/zee_0007.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu250/jets_0000.NTUPLE.root",
+    "data/jets/mu250/jets_0001.NTUPLE.root",
+    "data/jets/mu250/jets_0002.NTUPLE.root",
+    "data/jets/mu250/jets_0003.NTUPLE.root",
+    "data/jets/mu250/jets_0004.NTUPLE.root",
+    "data/jets/mu250/jets_0005.NTUPLE.root",
+    "data/jets/mu250/jets_0006.NTUPLE.root",
+    "data/jets/mu250/jets_0007.NTUPLE.root"
+  ],
+  "test_sig": null,
+  "test_bkg": null,
+  "rings": "std",
+  "out": "results/x2_mu250_interno",
+  "models": [
+    "baseline",
+    "deep",
+    "deep_reg",
+    "ae"
+  ],
+  "folds": 5,
+  "inits": 3,
+  "max_epochs": 300,
+  "patience": 25,
+  "et_min": 15.0,
+  "n_min": 30,
+  "kl_order": "qp",
+  "seed": 0,
+  "n_sig": 4868,
+  "n_bkg": 2567,
+  "n_test": 1487,
+  "mu_dev": 259.4586486816406,
+  "mu_test": 259.5628662109375
+}
