@@ -1,0 +1,361 @@
+# MC21 ISABELA QT NO RESTRICTION
+
+This dataset is the MC21 simulation used uring Isabela's qualification task. This dataset exists as a comparison with the mc21_isabela_qt_2sigma_restriction dataset. Here, the `trig_L2_calo_rings` were calculated using all the cells, without the restriction of using only cells which energy is higher than 2 sigma above the noise level. This dataset is used to evaluate the impact of this restriction on the performance of the electron trigger.
+
+## Schema
+### data Table
+
+This table corresponds to a direct 1:1 mapping from the the `.root` files present in the `source/` directory. They define a global entry index with the `id` column. All the occurences of the same `id` across the different tables correspond to the same entry.  
+
+- `el_e`: Float32 - Electron energy
+- `el_pt`: Float32 - Electron transverse momentum
+- `el_eta`: Float32 - Electron pseudorapidity
+- `el_phi`: Float32 - Electron azimuthal angle
+- `el_Reta`: Float32 - Electron energy ratio in eta
+- `el_Rphi`: Float32 - Electron energy ratio in phi
+- `el_e237`: Float32
+- `el_e277`: Float32
+- `el_Rhad`: Float32 - Electron hadronic ratio
+- `el_Rhad1`: Float32 - Electron hadronic ratio for different eta regions
+- `el_weta1`: Float32
+- `el_weta2`: Float32
+- `el_f1`: Float32 - Energy ratio from calorimeter electromagnetic layer 1 over all electromagnetic energy
+- `el_f3`: Float32 - Energy ratio from calorimeter electromagnetic layer 3 over all electromagnetic energy
+- `el_f1core`: Float32
+- `el_fracs1`: Float32
+- `el_f3core`: Float32
+- `el_Eratio`: Float32
+- `el_deltaE`: Float32
+- `el_ethad`: Float32
+- `el_wtots1`: Float32
+- `el_ethad1`: Float32
+- `el_deltaEta0`: Float32
+- `el_deltaEta1`: Float32
+- `el_deta2`: Float32
+- `el_deltaEta3`: Float32
+- `el_deltaPhi0`: Float32
+- `el_deltaPhi1`: Float32
+- `el_dphi2`: Float32
+- `el_deltaPhi3`: Float32
+- `el_deltaPhiRescaled2`: Float32
+- `el_ptcone20`: Float32
+- `el_ptcone30`: Float32
+- `el_ptcone40`: Float32
+- `el_ptvarcone20`: Float32
+- `el_ptvarcone30`: Float32
+- `el_ptvarcone40`: Float32
+- `el_nGoodVtx`: Float32
+- `el_nPileupPrimaryVtx`: Float32
+- `el_calo_eta`: Float32
+- `el_calo_phi`: Float32
+- `el_calo_et`: Float32
+- `el_calo_etaBE2`: Float32
+- `el_calo_e`: Float32
+- `el_trk_d0`: Float32
+- `el_trk_z0`: Float32
+- `el_trk_eta`: Float32
+- `el_trk_phi`: Float32
+- `el_trk_pt`: Float32
+- `el_trk_qOverP`: Float32
+- `el_trk_charge`: Float32
+- `el_trk_sigd0`: Float32
+- `el_trk_eProbabilityHT`: Float32
+- `el_trk_summaryValues`: List(Int32)
+- `el_trk_deltaPOverP`: Float32
+- `el_trk_transformed_eProbabilityHT`: Float32
+- `el_trk_d0Significance`: Float32
+- `el_lhtight`: Boolean - Offline likelihood tight electron identification
+- `el_lhmedium`: Boolean - Offline likelihood medium electron identification
+- `el_lhloose`: Boolean - Offline likelihood loose electron identification
+- `el_lhvloose`: Boolean - Offline likelihood very loose electron identification
+- `el_dnntight`: Boolean - Offline DNN tight electron identification
+- `el_dnnmedium`: Boolean - Offline DNN medium electron identification
+- `el_dnnloose`: Boolean - Offline DNN loose electron identification
+- `trig_L1eFex_el_eta`: Float32
+- `trig_L1eFex_el_phi`: Float32
+- `trig_L1eFex_el_roi_et`: Float32
+- `trig_L1eFex_el_wstot`: Float32
+- `trig_L1eFex_el_reta`: Float32
+- `trig_L1eFex_el_rhad`: Float32
+- `trig_L2_calo_et`: Float32 - Electron transverse energy at L2calo trigger level
+- `trig_L2_calo_eta`: Float32 - Electron pseudorapidity at L2calo trigger level
+- `trig_L2_calo_phi`: Float32 - Electron azimuthal angle at L2calo trigger level
+- `trig_L2_calo_e237`: Float32
+- `trig_L2_calo_e277`: Float32
+- `trig_L2_calo_fracs1`: Float32
+- `trig_L2_calo_weta2`: Float32
+- `trig_L2_calo_ehad1`: Float32
+- `trig_L2_calo_emaxs1`: Float32
+- `trig_L2_calo_e2tsts1`: Float32
+- `trig_L2_calo_wstot`: Float32
+- `trig_L2_calo_energySample`: List(Float32)
+- `trig_L2_calo_rings`: List(Float32)
+- `trig_L2_el_charge`: List(Float32) - Electron charge at L2 calo trigger level
+- `trig_L2_el_pt`: List(Float32) - Electron transverse momentum at L2 calo trigger level
+- `trig_L2_el_eta`: List(Float32) - Electron pseudorapidity at L2 calo trigger level
+- `trig_L2_el_phi`: List(Float32) - Electron azimuthal angle at L2 calo trigger level
+- `trig_L2_el_etOverPt`: List(Float32)
+- `trig_L2_el_trkClusDeta`: List(Float32)
+- `trig_L2_el_trkClusDphi`: List(Float32)
+- `trig_L2_el_trk_d0`: List(Float32)
+- `trig_EF_calo_et`: List(Float32) - Electron transverse energy at EFcalo trigger level
+- `trig_EF_calo_e`: List(Float32) - Electron energy at EFcalo trigger level
+- `trig_EF_calo_eta`: List(Float32) - Electron pseudorapidity at EFcalo trigger level
+- `trig_EF_calo_etaBE2`: List(Float32)
+- `trig_EF_calo_phi`: List(Float32) - Electron azimuthal angle at EFcalo trigger level
+- `trig_EF_el_e`: List(Float32) - Electron energy at EF electron trigger level
+- `trig_EF_el_et`: List(Float32) - Electron transverse energy at EF electron trigger level
+- `trig_EF_el_pt`: List(Float32) - Electron transverse momentum at EF electron trigger level
+- `trig_EF_el_eta`: List(Float32) - Electron pseudorapidity at EF electron trigger level
+- `trig_EF_el_phi`: List(Float32) - Electron azimuthal angle at EF electron trigger level
+- `trig_EF_el_Eratio`: List(Float32) - Electron energy ratio at EF electron trigger level
+- `trig_EF_el_Reta`: List(Float32) - Electron energy ratio in eta at EF electron trigger level
+- `trig_EF_el_Rhad`: List(Float32) - Electron hadronic ratio at EF electron trigger level
+- `trig_EF_el_Rhad1`: List(Float32) - Electron hadronic ratio for different eta regions at EF electron trigger level
+- `trig_EF_el_Rphi`: List(Float32) - Electron energy ratio in phi at EF electron trigger level
+- `trig_EF_el_DeltaE`: List(Float32)
+- `trig_EF_el_ethad`: List(Float32)
+- `trig_EF_el_ethad1`: List(Float32)
+- `trig_EF_el_f1`: List(Float32)
+- `trig_EF_el_f1core`: List(Float32)
+- `trig_EF_el_f3`: List(Float32) - Energy ratio from the calorimeter electromagnetic layer 3 over all electromagnetic energy at EF electron trigger level
+- `trig_EF_el_f3core`: List(Float32)
+- `trig_EF_el_fracs1`: List(Float32)
+- `trig_EF_el_weta1`: List(Float32)
+- `trig_EF_el_weta2`: List(Float32)
+- `trig_EF_el_e237`: List(Float32)
+- `trig_EF_el_e277`: List(Float32)
+- `trig_EF_el_ehad1`: List(Float32)
+- `trig_EF_el_wtots1`: List(Float32)
+- `trig_EF_el_deltaEta1`: List(Float32)
+- `trig_EF_el_deltaPhiRescaled2`: List(Float32)
+- `trig_EF_el_deta2`: List(Float32)
+- `trig_EF_el_dphi2`: List(Float32)
+- `trig_EF_el_dphiresc`: List(Float32)
+- `trig_EF_el_ptvarcone20`: List(Float32)
+- `trig_EF_el_calo_et`: List(Float32)
+- `trig_EF_el_calo_e`: List(Float32)
+- `trig_EF_el_calo_eta`: List(Float32)
+- `trig_EF_el_calo_phi`: List(Float32)
+- `trig_EF_el_calo_etaBE2`: List(Float32)
+- `trig_EF_el_trk_pt`: List(Float32)
+- `trig_EF_el_trk_eta`: List(Float32)
+- `trig_EF_el_trk_phi`: List(Float32)
+- `trig_EF_el_trk_d0`: List(Float32)
+- `trig_EF_el_trk_qOverP`: List(Float32)
+- `trig_EF_el_trk_charge`: List(Float32)
+- `trig_EF_el_trk_eProbabilityHT`: List(Float32)
+- `trig_EF_el_trk_transformed_eProbabilityHT`: List(Float32)
+- `trig_EF_el_trk_DeltaPOverP`: List(Float32)
+- `trig_EF_el_trk_sigd0`: List(Float32)
+- `trig_EF_el_trk_d0significance`: List(Float32)
+- `trig_EF_el_trk_summaryValues`: List(Int32)
+- `trig_EF_el_dnntight`: List(Int32)
+- `trig_EF_el_dnnmedium`: List(Int32)
+- `trig_EF_el_dnnloose`: List(Int32)
+- `trig_EF_el_lhtight`: List(Int32)
+- `trig_EF_el_lhmedium`: List(Int32)
+- `trig_EF_el_lhloose`: List(Int32)
+- `trig_EF_el_lhvloose`: List(Int32)
+- `mc_hasMC`: Boolean - True if Monte Carlo truth information is available, False otherwise
+- `mc_eta`: Float32 - Monte Carlo truth particle pseudorapidity
+- `mc_phi`: Float32 - Monte Carlo truth particle azimuthal angle
+- `mc_pt`: Float32 - Monte Carlo truth particle transverse momentum
+- `mc_isTruthElectronAny`: Boolean - True if the Monte Carlo truth particle is an electron from any source, False otherwise
+- `mc_isTruthElectronFromZ`: Boolean - True if the Monte Carlo truth particle is an electron from a Z boson, False otherwise
+- `mc_isTruthElectronFromJpsiPrompt`: Boolean - True if the Monte Carlo truth particle is an electron from a prompt J/psi decay, False otherwise
+- `mc_origin`: Int32
+- `mc_type`: Int32
+- `mc_firstEgMotherTruthType`: Int32
+- `mc_firstEgMotherTruthOrigin`: Int32
+- `tag_el_e`: Float32 - Tag & Probe Energy of the tag electron
+- `tag_el_pt`: Float32 - Tag & Probe Transverse momentum of the tag electron
+- `tag_el_eta`: Float32 - Tag & Probe Pseudorapidity of the tag electron
+- `tag_el_phi`: Float32 - Tag & Probe Azimuthal angle of the tag electron
+- `tap_lifetime`: Float32 - Tag & Probe Lifetime of the tag electron
+- `tap_mass`: Float32 - Tag & Probe Mass of the tag electron
+- `tap_dR`: Float32 - Tag & Probe Delta R of the tag electron
+- `target`: UInt8
+    - 0 if the data comes from JF17 MC simulation
+    - 1 if the data comes from Zee MC simulation
+- `id`: UInt64 - Unique identifier for each entry in the dataset, used for indexing and referencing purposes
+
+### electron_ringer Table
+
+This table is a preprocessed feature table for training electron triggering models. The column names are changed to match the variable names in each processing step from ATLAS' Athena Software. The code used to generate this table can be found in the notebook `notebooks/electron_ringer_preprocessing.ipynb`. The `id` column corresponds to the global entry index to map the entries in this table to the entries in the `data` table, allowing to retrieve the features of each entry for training and evaluation purposes. 
+
+- `id`: UInt64
+- `target`: UInt8
+- `DNNElectronTriggerContainer.tight`: Boolean
+- `DNNElectronTriggerContainer.medium`: Boolean
+- `DNNElectronTriggerContainer.loose`: Boolean
+- `ElectronContainer.calo_cluster.et`: Float32
+- `ElectronContainer.calo_cluster.eta`: Float32
+- `ElectronContainer.calo_cluster.phi`: Float32
+- `ElectronContainer.calo_cluster.etaBE2`: Float32
+- `ElectronContainer.calo_cluster.energy`: Float32
+- `ElectronContainer.et`: Float32
+- `ElectronContainer.eta`: Float32
+- `ElectronContainer.phi`: Float32
+- `ElectronContainer.reta`: Float32
+- `ElectronContainer.eratio`: Float32
+- `ElectronContainer.weta1`: Float32
+- `ElectronContainer.weta2`: Float32
+- `ElectronContainer.rhad`: Float32
+- `ElectronContainer.rhad1`: Float32
+- `ElectronContainer.rphi`: Float32
+- `ElectronContainer.f1`: Float32
+- `ElectronContainer.f3`: Float32
+- `ElectronContainer.wtots1`: Float32
+- `ElectronContainer.e277`: Float32
+- `ElectronContainer.deltaE`: Float32
+- `ElectronContainer.deltaEta1`: Float32
+- `ElectronContainer.deta2`: Float32
+- `ElectronContainer.dphi2`: Float32
+- `ElectronContainer.eeMass`: Float32
+- `ElectronContainer.deltaR`: Float32
+- `ElectronContainer.deltaPhiRescaled2`: Float32
+- `ElectronContainer.ringsE`: List(Float32)
+- `ElectronContainer.isGoodRinger`: Boolean
+- `ElectronContainer.ptvarcone20`: Float32
+- `ElectronContainer.track_particle.et`: Float32
+- `ElectronContainer.track_particle.eta`: Float32
+- `ElectronContainer.track_particle.phi`: Float32
+- `ElectronContainer.track_particle.charge`: Float32
+- `ElectronContainer.track_particle.d0`: Float32
+- `ElectronContainer.track_particle.d0significance`: Float32
+- `ElectronContainer.track_particle.sigd0`: Float32
+- `ElectronContainer.track_particle.eProbabilityHTT`: Float32
+- `ElectronContainer.track_particle.trans_TRT_PID`: Float32
+- `ElectronContainer.track_particle.DeltaPOverP`: Float32
+- `ElectronContainer.track_particle.qOverP`: Float32
+- `HLTEmTauRoIContainer.wstot`: Float32
+- `HLTEmTauRoIContainer.reta`: Float32
+- `HLTEmTauRoIContainer.rhad`: Float32
+- `HLTEmTauRoIContainer.roi_et`: Float32
+- `HLTEmTauRoIContainer.eta`: Float32
+- `HLTEmTauRoIContainer.phi`: Float32
+- `EventInfoContainer.avgmu`: Float32
+- `HLTElectronContainer.pt`: Float32
+- `HLTElectronContainer.size`: UInt32
+- `HLTElectronContainer.et`: Float32
+- `HLTElectronContainer.eta`: Float32
+- `HLTElectronContainer.phi`: Float32
+- `HLTElectronContainer.reta`: Float32
+- `HLTElectronContainer.eratio`: Float32
+- `HLTElectronContainer.weta1`: Float32
+- `HLTElectronContainer.weta2`: Float32
+- `HLTElectronContainer.rhad`: Float32
+- `HLTElectronContainer.rhad1`: Float32
+- `HLTElectronContainer.rphi`: Float32
+- `HLTElectronContainer.f1`: Float32
+- `HLTElectronContainer.f3`: Float32
+- `HLTElectronContainer.wtots1`: Float32
+- `HLTElectronContainer.e277`: Float32
+- `HLTElectronContainer.deltaE`: Float32
+- `HLTElectronContainer.deltaEta1`: Float32
+- `HLTElectronContainer.deta2`: Float32
+- `HLTElectronContainer.dphi2`: Float32
+- `HLTElectronContainer.deltaPhiRescaled0`: Float32
+- `HLTElectronContainer.deltaPhiRescaled2`: Float32
+- `HLTElectronContainer.ptvarcone20`: Float32
+- `HLTElectronContainer.calo_cluster.et`: Float32
+- `HLTElectronContainer.calo_cluster.eta`: Float32
+- `HLTElectronContainer.calo_cluster.phi`: Float32
+- `HLTElectronContainer.calo_cluster.etaBE2`: Float32
+- `HLTElectronContainer.calo_cluster.energy`: Float32
+- `HLTElectronContainer.calo_cluster.size`: UInt32
+- `HLTElectronContainer.track_particle.pt`: Float32
+- `HLTElectronContainer.track_particle.eta`: Float32
+- `HLTElectronContainer.track_particle.phi`: Float32
+- `HLTElectronContainer.track_particle.charge`: Float32
+- `HLTElectronContainer.track_particle.d0`: Float32
+- `HLTElectronContainer.track_particle.d0significance`: Float32
+- `HLTElectronContainer.track_particle.sigd0`: Float32
+- `HLTElectronContainer.track_particle.eProbabilityHTT`: Float32
+- `HLTElectronContainer.track_particle.trans_TRT_PID`: Float32
+- `HLTElectronContainer.track_particle.DeltaPOverP`: Float32
+- `HLTElectronContainer.track_particle.qOverP`: Float32
+- `HLTElectronContainer.track_particle.size`: UInt32
+- `MonteCarloContainer.isMC`: Boolean
+- `MonteCarloContainer.eta`: Float32
+- `MonteCarloContainer.phi`: Float32
+- `MonteCarloContainer.pt`: Float32
+- `MonteCarloContainer.isTruthElectronFromAny`: Boolean
+- `MonteCarloContainer.isTruthElectronFromZ`: Boolean
+- `MonteCarloContainer.isTruthElectronFromJpsiPrompt`: Boolean
+- `MonteCarloContainer.origin`: Int32
+- `MonteCarloContainer.type`: Int32
+- `OfflineElectronTriggerContainer.lhtight`: Boolean
+- `OfflineElectronTriggerContainer.lhmedium`: Boolean
+- `OfflineElectronTriggerContainer.lhloose`: Boolean
+- `OfflineElectronTriggerContainer.lhvloose`: Boolean
+- `TrigEMClusterContainer.ringsE`: List(Float32)
+- `TrigEMClusterContainer.isGoodRinger`: Boolean
+- `TrigEMClusterContainer.et`: Float32
+- `TrigEMClusterContainer.eta`: Float32
+- `TrigEMClusterContainer.phi`: Float32
+- `TrigEMClusterContainer.e237`: Float32
+- `TrigEMClusterContainer.e277`: Float32
+- `TrigEMClusterContainer.reta`: Float32
+- `TrigEMClusterContainer.fracs1`: Float32
+- `TrigEMClusterContainer.emaxs1`: Float32
+- `TrigEMClusterContainer.ehad1`: Float32
+- `TrigEMClusterContainer.e2tsts1`: Float32
+- `TrigEMClusterContainer.eratio`: Float32
+- `TrigEMClusterContainer.f3`: Float32
+- `TrigEMClusterContainer.presamplerb`: Float32
+- `TrigEMClusterContainer.emb1`: Float32
+- `TrigEMClusterContainer.emb2`: Float32
+- `TrigEMClusterContainer.emb3`: Float32
+- `TrigEMClusterContainer.presamplere`: Float32
+- `TrigEMClusterContainer.eme1`: Float32
+- `TrigEMClusterContainer.eme2`: Float32
+- `TrigEMClusterContainer.eme3`: Float32
+- `TrigEMClusterContainer.hec0`: Float32
+- `TrigEMClusterContainer.hec1`: Float32
+- `TrigEMClusterContainer.hec2`: Float32
+- `TrigEMClusterContainer.hec3`: Float32
+- `TrigEMClusterContainer.tilebar0`: Float32
+- `TrigEMClusterContainer.tilebar1`: Float32
+- `TrigEMClusterContainer.tilebar2`: Float32
+- `TrigEMClusterContainer.tilegap1`: Float32
+- `TrigEMClusterContainer.tilegap2`: Float32
+- `TrigEMClusterContainer.tilegap3`: Float32
+- `TrigEMClusterContainer.tileext0`: Float32
+- `TrigEMClusterContainer.tileext1`: Float32
+- `TrigEMClusterContainer.tileext2`: Float32
+- `TrigEMClusterContainer.fcal0`: Float32
+- `TrigEMClusterContainer.fcal1`: Float32
+- `TrigEMClusterContainer.fcal2`: Float32
+- `TrigEMClusterContainer.minifcal0`: Float32
+- `TrigEMClusterContainer.minifcal1`: Float32
+- `TrigEMClusterContainer.minifcal2`: Float32
+- `TrigEMClusterContainer.minifcal3`: Float32
+- `TrigEMClusterContainer.energySample`: Float32
+
+
+### ref Table
+
+- `et_bin_lower`: Float32
+- `et_bin_upper`: Float32
+- `eta_bin_lower`: Float32
+- `eta_bin_upper`: Float32
+- `criteria`: String
+- `sample_type`: String
+- `total_or_passed`: String
+- `value`: UInt64
+
+
+### standard_binning_kfold Table
+
+This table was computed for training the ringer model using the standard binning strategy. The strategy used the following bins edges over the `electron_ringer` Table:
+
+- `TrigEMClusterContainer.et`: [20, 25, 30, 40, 50, inf] * GeV
+- `TrigEMClusterContainer.eta`: [0, 0.8, 1.37, 1.52, 2.0, 2.500001]
+
+For each combination of `TrigEMClusterContainer.et` and `TrigEMClusterContainer.eta` bins, a k-fold cross-validation strategy was applied, where the data was split into 5 folds. Each fold is represented in this table with the corresponding `kfold` value (from 0 to 4). The `label` column indicates whete the entry corresponds to an electron or a jet (background). The notebook `notebooks/standard_binning_kfold.ipynb` contains the code used to compute this table. The `id` column corresponds to the global entry index to map the entries in this table to the entries in the `electron_ringer` table, allowing to retrieve the features of each entry for training and evaluation purposes.
+
+- `id`: UInt64
+- `label`: Boolean
+- `kfold`: UInt8

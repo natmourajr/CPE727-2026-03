@@ -1,0 +1,13 @@
+.git
+.vscode
+.claude
+.vibe-wise
+**/__pycache__
+**/*.pyc
+wgan_env
+data
+outputs
+resultados_*.zip
+notebooks/**/.ipynb_checkpoints
+Dockerfile
+.dockerignore
