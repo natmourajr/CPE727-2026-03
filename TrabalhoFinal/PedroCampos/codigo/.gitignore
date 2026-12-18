@@ -1,0 +1,11 @@
+__pycache__/
+wgan_env/
+data/
+.vibe-wise/
+outputs/slurm/
+outputs/pacotes/
+resultados_*.zip
+outputs/diagnostico/
+outputs/TSTR/
+
+artigo/
