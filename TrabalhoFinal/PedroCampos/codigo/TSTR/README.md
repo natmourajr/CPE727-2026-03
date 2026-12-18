@@ -166,5 +166,5 @@ sbatch --partition=gpu --exclude=caloba65 scripts/submit_tstr_array.sh et2_eta2 
 sbatch --dependency=afterok:<job> scripts/submit_tstr_avaliacao.sh et2_eta2 CNN --aumentacao
 ```
 
-A figura do artigo (Figura 6) sai de `artigo/imagens_artigo.py` (item 7), que lê a tabela longa
-copiada em `artigo/dados/tstr_aumentacao/<MODELO>/folds_long.csv`.
+O resultado de aumentação do artigo vem da tabela longa desse experimento,
+`outputs/TSTR/<NOME_EXPERIMENTO>_aumentacao/<MODELO>/<regiao>/metricas/folds_long.csv`.
