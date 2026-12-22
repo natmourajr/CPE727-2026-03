@@ -1,0 +1,92 @@
+{
+  "env": {
+    "host": "maquina3",
+    "cpu": "Intel(R) Xeon(R) CPU           E5620  @ 2.40GHz",
+    "threads": 1,
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "n": 5000
+  },
+  "rows": [
+    {
+      "modelo": "Baseline (100-5-1)",
+      "parametros": 511,
+      "macs": 505,
+      "torch_lote1_us": 114.069,
+      "numpy_lote1_us": 17.66,
+      "torch_lote1024_us_por_roi": 0.25812548828125
+    },
+    {
+      "modelo": "Baseline + BN",
+      "parametros": 521,
+      "macs": 505,
+      "torch_lote1_us": 152.0225,
+      "numpy_lote1_us": 16.186,
+      "torch_lote1024_us_por_roi": 0.3067666015625
+    },
+    {
+      "modelo": "DeepNN (128-64-32)",
+      "parametros": 23297,
+      "macs": 23072,
+      "torch_lote1_us": 194.2095,
+      "numpy_lote1_us": 41.963,
+      "torch_lote1024_us_por_roi": 3.18169189453125
+    },
+    {
+      "modelo": "DeepNN + Regul. (128-64-32, BN)",
+      "parametros": 23745,
+      "macs": 23072,
+      "torch_lote1_us": 379.261,
+      "numpy_lote1_us": 42.76,
+      "torch_lote1024_us_por_roi": 3.71767236328125
+    },
+    {
+      "modelo": "AE + Classif. (64-32-8 + 16)",
+      "parametros": 8969,
+      "macs": 8848,
+      "torch_lote1_us": 214.144,
+      "numpy_lote1_us": 42.979,
+      "torch_lote1024_us_por_roi": 1.531109375
+    },
+    {
+      "modelo": "rodada 2, deep (100-256-128-64-1)",
+      "parametros": 67073,
+      "macs": 66624,
+      "torch_lote1_us": 216.9855,
+      "numpy_lote1_us": 57.6055,
+      "torch_lote1024_us_por_roi": 8.18413037109375
+    },
+    {
+      "modelo": "rodada 2, deep_reg (100-32-16-1, BN)",
+      "parametros": 3873,
+      "macs": 3728,
+      "torch_lote1_us": 268.353,
+      "numpy_lote1_us": 26.833,
+      "torch_lote1024_us_por_roi": 0.92514697265625
+    },
+    {
+      "modelo": "rodada 2, ae (encoder 128-64-64 + 64-32-1)",
+      "parametros": 31617,
+      "macs": 31264,
+      "torch_lote1_us": 266.085,
+      "numpy_lote1_us": 59.881,
+      "torch_lote1024_us_por_roi": 4.372451171875
+    },
+    {
+      "modelo": "rodada 2, ae (encoder 128-64-32 + 64-32-1)",
+      "parametros": 27489,
+      "macs": 27168,
+      "torch_lote1_us": 263.512,
+      "numpy_lote1_us": 58.613,
+      "torch_lote1024_us_por_roi": 3.93656640625
+    },
+    {
+      "modelo": "rodada 2, ae (encoder 64-32-16 + 64-32-1)",
+      "parametros": 12273,
+      "macs": 12064,
+      "torch_lote1_us": 253.6385,
+      "numpy_lote1_us": 52.597,
+      "torch_lote1024_us_por_roi": 2.17233349609375
+    }
+  ]
+}

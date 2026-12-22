@@ -1,0 +1,37 @@
+# Análise exploratória dos anéis e classificadores de referência simples (src/tfdl/eda.py).
+# Dados, seleção, normalização, divisão e teste: os das condições do grid (grid.load_condition), conferidos contra
+# a rodada original (reference de cada .toml).
+
+[conditions]
+mu0 = "configs/grid/mu0.toml"
+mu0_l0 = "configs/grid/mu0_l0.toml"
+mu250_300 = "configs/grid/mu250_300.toml"
+mu250_300_l0 = "configs/grid/mu250_300_l0.toml"
+
+[protocol]
+folds = 5        # os folds de train.run_kfold (StratifiedGroupKFold, random_state = seed)
+repeats = 3      # validação cruzada repetida, como na revisão: os 15 modelos pareiam com as 15 redes
+seed = 0         # repetição r usa seed + r; a exploração (PCA) usa só a repetição 0
+
+[logreg]
+# Grade de C (inverso da penalidade L2) do enunciado; escolha pelo SP máximo de validação em cada fold, no espírito
+# do grid search (empate: menor C). Peso de classe "balanced" = análogo do pos_weight das redes.
+C = [1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0]
+max_iter = 5000
+
+[pca]
+k = [1, 2, 4, 8, 16, 32, 100]      # nº de componentes na regressão logística sobre a PCA
+n_scatter = 2000                   # pontos por classe no gráfico PC1 × PC2
+
+[mi]
+n_neighbors = 3                    # padrão do estimador de k vizinhos (Kraskov et al., 2004; Ross, 2014)
+seed = 0
+
+[comparisons]
+# Redes com os mesmos 3 × 5 folds e o mesmo teste: configuração fixa (a do artigo, retreinada na
+# ablação) e ajustada (grid search rodada 2, escolha pela regra do um erro-padrão).
+fixed = "results/revisao/ablacao"
+tuned = "results/grid_r2"
+boot = 2000
+boot_seed = 12345
+rho = 0.25                         # n_val / n_treino no 5-fold interno (correção de Nadeau–Bengio)

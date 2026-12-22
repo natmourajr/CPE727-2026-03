@@ -1,0 +1,122 @@
+# Grid search, rodada 2. Mesmas condições, protocolo e regra da rodada 1 (configs/grid).
+#
+# Por que uma segunda rodada. Na rodada 1, muitas escolhas ficaram na borda da grade (o baseline em lr 3e-3 e
+# lote 256 nas quatro condições). Uma escolha na borda indica que o ótimo pode estar fora da faixa testada; a
+# recomendação é deslocar a grade nessa direção e buscar de novo (Goodfellow, Bengio e Courville, 2016, §11.4.3).
+# Regra adotada, decidida ANTES de ver os resultados da rodada 2: cada eixo em que a escolha da regra ou a de maior
+# média caiu na borda em alguma condição ganha UM passo a mais na progressão que o eixo já tinha na rodada 1 (lr ×3,
+# L2 ×10, lote ×4, larguras e latente ×2); no lote, o valor intermediário (128) entra para não deixar um salto de
+# ×4 sem medida. A rodada 2 contém a rodada 1 inteira, e não há rodada 3: o que continuar na borda vira limitação
+# declarada, para não transformar a busca num ajuste sem fim à validação.
+#
+# Exceções, com motivo:
+#   - dropout não passa de 0,5: é o valor de referência para camadas escondidas (Srivastava et al., 2014, §6) e,
+#     acima disso, a rede descarta mais da metade das unidades a cada passo;
+#   - lote: descer é coerente com a literatura (lotes menores tendem a generalizar melhor: Keskar et al., 2017;
+#     Masters e Luschi, 2018), e o passo da regra leva de 256 a 64; com ~6000 exemplos de treino, 64 já dá ~100
+#     passos por época;
+#   - lr não passa de 1e-2 (10× o padrão do Adam, Kingma e Ba, 2015; tese Tab. 7.3).
+#
+# Simetria (mudança em relação à rodada 1): a DeepNN + Regul. passa a variar também lr e lote, como o baseline e a
+# DeepNN. Na rodada 1 ela tinha lr 1e-3 e lote 1024 fixos, enquanto o baseline ganhou lote 256 e lr 3e-3; comparar
+# um modelo ajustado com outro só parcialmente ajustado favorece o primeiro (Melis, Dyer e Blunsom, 2018;
+# Bouthillier et al., 2021).
+#
+# Modelo novo, baseline + BatchNorm: a rede do Micael (5 neurônios) com BatchNorm, com a mesma grade de treino do
+# baseline. Responde, com o treino ajustado, à pergunta da ablação (seção 19.2): quanto da vantagem da DeepNN +
+# Regul. a rede de 5 neurônios recupera só com a normalização?
+#
+# Fase 2: 3 repetições da validação cruzada 5-fold (15 modelos por escolha), em vez de 1 (Bouckaert e Frank, 2004).
+
+[protocol]
+folds = 5
+grid_inits = 1
+final_inits = 3
+final_repeats = 3
+max_epochs = 300
+patience = 25
+tie_se = 1.0
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+
+[ae_pretrain]
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+# ---- Baseline: lr e lote na borda nas 4 condições → +1e-2; +64 e 128. 4 × 4 = 16
+[models.baseline]
+kind = "mlp"
+[models.baseline.grid]
+hidden = [[5]]
+lr = [3e-4, 1e-3, 3e-3, 1e-2]
+batch = [64, 128, 256, 1024]
+[models.baseline.fixed]
+hidden = [5]
+lr = 1e-3
+batch = 1024
+
+# ---- Baseline + BatchNorm: mesma grade de treino do baseline. 16
+[models.baseline_bn]
+kind = "mlp"
+[models.baseline_bn.grid]
+hidden = [[5]]
+batchnorm = [true]
+lr = [3e-4, 1e-3, 3e-3, 1e-2]
+batch = [64, 128, 256, 1024]
+[models.baseline_bn.fixed]
+hidden = [5]
+batchnorm = true
+lr = 1e-3
+batch = 1024
+
+# ---- DeepNN: largura (256-128-64) e lote (256) na borda → +512-256-128; +64 e 128. 4 × 2 × 4 = 32
+[models.deep]
+kind = "mlp"
+[models.deep.grid]
+hidden = [[64, 32], [128, 64, 32], [256, 128, 64], [512, 256, 128]]
+lr = [3e-4, 1e-3]
+batch = [64, 128, 256, 1024]
+[models.deep.fixed]
+hidden = [128, 64, 32]
+lr = 1e-3
+batch = 1024
+
+# ---- DeepNN + Regul.: largura nas duas bordas (regra 64-32, maior média 256-128-64) → +32-16 e +512-256-128;
+# L2 1e-3 na borda → +1e-2; dropout 0,5 na borda, mas fica (ver exceções); + lr e lote (simetria).
+# 5 × 3 × 4 × 2 × 2 = 240
+[models.deep_reg]
+kind = "mlp"
+[models.deep_reg.grid]
+hidden = [[32, 16], [64, 32], [128, 64, 32], [256, 128, 64], [512, 256, 128]]
+batchnorm = [true]
+dropout = [0.1, 0.3, 0.5]
+weight_decay = [0.0, 1e-4, 1e-3, 1e-2]
+lr = [1e-3, 3e-3]
+batch = [256, 1024]
+[models.deep_reg.fixed]
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+lr = 1e-3
+batch = 1024
+
+# ---- AE + Classificador: encoder 128-64, latente 32 e classificador 32-16 na borda → +256-128, +64, +64-32.
+# 3 × 5 × 3 = 45
+[models.ae]
+kind = "ae"
+[models.ae.grid]
+encoder = [[64, 32], [128, 64], [256, 128]]
+latent = [4, 8, 16, 32, 64]
+head = [[16], [32, 16], [64, 32]]
+freeze = [true]
+[models.ae.fixed]
+encoder = [64, 32]
+latent = 8
+head = [16]
+freeze = true

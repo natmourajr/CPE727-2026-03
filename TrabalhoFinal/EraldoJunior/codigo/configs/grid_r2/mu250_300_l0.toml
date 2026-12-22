@@ -1,0 +1,12 @@
+# Grid search, rodada 2. Condição: treino ⟨µ⟩ = 250, teste independente ⟨µ⟩ = 300, corte 2σ. Mesmos arquivos, seleção e divisão de scripts/run_experiments.py (relatorio/resultados/mu250_300_l0/config.json).
+grids = "grids.toml"
+reference = "results/mu250_300_l0"   # rodada original (scores.npz): o teste tem de ser idêntico
+
+[data]
+sig = ["data/zee/mu250/*.NTUPLE.root"]
+bkg = ["data/jets/mu250/*.NTUPLE.root"]
+test_sig = ["data/zee/mu300/*.NTUPLE.root"]
+test_bkg = ["data/jets/mu300/*.NTUPLE.root"]
+rings = "l0"
+et_min = 15.0
+seed = 0

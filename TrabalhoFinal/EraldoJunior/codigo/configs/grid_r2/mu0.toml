@@ -1,0 +1,12 @@
+# Grid search, rodada 2. Condição: µ = 0, anéis sem corte; teste = 1/5 dos eventos. Mesmos arquivos, seleção e divisão de scripts/run_experiments.py (relatorio/resultados/mu0/config.json).
+grids = "grids.toml"
+reference = "results/mu0"   # rodada original (scores.npz): o teste tem de ser idêntico
+
+[data]
+sig = ["data/zee/mu0/*.NTUPLE.root"]
+bkg = ["data/jets/mu0/*.NTUPLE.root"]
+test_sig = []
+test_bkg = []
+rings = "std"
+et_min = 15.0
+seed = 0

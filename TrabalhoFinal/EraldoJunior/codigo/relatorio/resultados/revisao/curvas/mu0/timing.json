@@ -1,0 +1,36 @@
+{
+  "env": {
+    "host": "maquina1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 36,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "fb90e14",
+    "argv": [
+      "scripts/variantes.py",
+      "--cond",
+      "configs/grid/mu0.toml",
+      "--variants",
+      "configs/revisao/curvas.toml",
+      "--out",
+      "results/revisao/curvas/mu0",
+      "--workers",
+      "36"
+    ]
+  },
+  "load_s": 3.2493093013763428,
+  "train_s": 49.473076581954956,
+  "protocol": {
+    "folds": 5,
+    "inits": 1,
+    "repeats": 1,
+    "max_epochs": 300,
+    "patience": 300,
+    "curves": true
+  },
+  "n_variants": 4
+}

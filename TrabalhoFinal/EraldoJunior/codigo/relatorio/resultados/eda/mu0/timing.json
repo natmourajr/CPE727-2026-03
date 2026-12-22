@@ -1,0 +1,27 @@
+{
+  "env": {
+    "host": "maquina3",
+    "cpu": "Intel(R) Xeon(R) CPU           E5620  @ 2.40GHz",
+    "cpus": 16,
+    "workers": 0,
+    "nice": 0,
+    "python": "3.12.15",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "3ed0bcb",
+    "argv": [
+      "scripts/analise_exploratoria.py",
+      "rodar"
+    ]
+  },
+  "load_s": 8.595149040222168,
+  "explore_s": 55.7633752822876,
+  "fit_s": 117.0140733718872,
+  "total_s": 195.61846947669983,
+  "folds": 5,
+  "repeats": 3,
+  "subsample": null,
+  "n_dev": 9293,
+  "n_test": 2324
+}

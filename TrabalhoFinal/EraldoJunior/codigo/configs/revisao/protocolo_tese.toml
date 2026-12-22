@@ -1,0 +1,45 @@
+# O protocolo da tese para o Baseline e a rede principal.
+#
+# Pergunta: a conclusão principal da revisão diz que a maior parte da vantagem das redes profundas vinha de
+# o Baseline treinar mal. Mas o Baseline foi treinado num protocolo nosso, mais curto que o da tese (no máximo 300
+# épocas com paciência 25, 3 inicializações, Kaiming), e as curvas de aprendizado mostram que ele ainda aprendia. Aqui os
+# três desvios são corrigidos juntos, com os valores da tese (p. 79–80): até 5000 épocas, 10 inicializações por fold
+# (fica a de maior SP de validação) e inicialização Xavier uniforme (Glorot e Bengio, 2010).
+#
+# A tese não informa a paciência ("o limite de épocas é 5000 permitindo o treinamento do modelo até que o critério de
+# parada seja atingido", p. 80): usa-se paciência = 5000, isto é, o modelo da melhor época de validação em 5000.
+# Não é ajuste novo: o protocolo foi fixado de fora (a tese); qualquer resultado é resultado.
+# Mesmas condições, 3 × 5 folds e sementes da revisão e da análise exploratória (comparações pareadas). Treino do artigo (lr 1e-3, lote 1024).
+
+[protocol]
+folds = 5
+inits = 10
+repeats = 3
+max_epochs = 5000
+patience = 5000
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+init = "xavier_uniform"
+
+[ae_pretrain]          # não usado (sem AE); exigido pelo script
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+[variants.baseline]                # 100-5-1, a configuração da tese
+kind = "mlp"
+hidden = [5]
+[variants.deep_reg]                # DeepNN + Regul., a configuração do artigo
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+[variants.baseline_bn]             # se o tempo permitir: a normalização ainda importa com treino longo?
+kind = "mlp"
+hidden = [5]
+batchnorm = true

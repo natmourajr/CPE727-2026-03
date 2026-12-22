@@ -1,0 +1,21 @@
+[project]
+name = "tfdl"
+version = "0.1.0"
+description = "Trabalho final CPE727: DNNs no trigger calorimétrico (Lorenzetti) com análise por geometria da informação"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn", "torch", "uproot", "awkward", "matplotlib"]
+
+[project.optional-dependencies]
+mlops = ["mlflow"]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

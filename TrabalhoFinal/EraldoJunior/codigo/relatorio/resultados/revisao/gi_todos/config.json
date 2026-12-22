@@ -1,0 +1,33 @@
+{
+  "out": "results/revisao/gi_todos",
+  "B": 200,
+  "n_min": 30,
+  "seed": 12345,
+  "models": {
+    "baseline_tese": [
+      "results/revisao/protocolo_tese",
+      "baseline",
+      "Baseline (tese)"
+    ],
+    "deep_reg_tese": [
+      "results/revisao/protocolo_tese",
+      "deep_reg",
+      "DeepNN + Regul. (tese)"
+    ],
+    "deep_reg_ajustada": [
+      "results/grid_r2",
+      "deep_reg",
+      "DeepNN + Regul. (ajustada)"
+    ],
+    "hgb": [
+      "results/auditoria",
+      "hgb",
+      "Gradient boosting"
+    ],
+    "logreg": [
+      "results/eda",
+      "logreg",
+      "Regressão logística"
+    ]
+  }
+}

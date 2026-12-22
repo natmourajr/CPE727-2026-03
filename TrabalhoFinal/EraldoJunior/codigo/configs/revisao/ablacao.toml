@@ -1,0 +1,99 @@
+# Ablação: de onde vem a vantagem da DeepNN + Regul. sobre o baseline?
+#
+# Pergunta: o modelo "DeepNN + Regul." muda três coisas ao mesmo tempo em relação à DeepNN (BatchNorm, dropout e
+# L2) e quatro em relação ao baseline (essas três + profundidade/largura). Para atribuir o ganho, cada fator entra
+# sozinho e combinado (fatorial 2³ na DeepNN; Montgomery, Design and Analysis of Experiments, cap. 6), mais os
+# controles na rede do Micael (5 neurônios) e o z-score das entradas (LeCun et al., 1998, Efficient BackProp §4.3),
+# que separa "entrada bem condicionada" de "BatchNorm" (Ioffe e Szegedy, 2015).
+#
+# Treino: o do artigo (Adam lr 1e-3, lote 1024, BCE com pos_weight, parada no SP máximo, paciência 25, até 300
+# épocas, melhor de 3 inicializações por fold), para decompor exatamente os números do artigo.
+# Validação cruzada repetida 3 × 5 (repetição 0 = os folds de sempre), para medir a variação do treino com mais
+# modelos (Bouckaert e Frank, 2004; Bouthillier et al., 2021). O teste é o de sempre.
+
+[protocol]
+folds = 5
+inits = 3
+repeats = 3
+max_epochs = 300
+patience = 25
+
+[train]
+lr = 1e-3
+batch = 1024
+weight_decay = 0.0
+
+[ae_pretrain]        # = padrões de tfdl.train.fit_autoencoder
+lr = 1e-3
+batch = 1024
+max_epochs = 300
+patience = 20
+
+# ---- rede do Micael (100 → 5 → 1)
+[variants.baseline]                  # = tfdl.models.baseline (o v0 da tese, p. 88–89)
+kind = "mlp"
+hidden = [5]
+[variants.baseline_bn]               # + BatchNorm na camada escondida
+kind = "mlp"
+hidden = [5]
+batchnorm = true
+[variants.baseline_reg]              # + o pacote completo da DeepNN + Regul. (BN, dropout 0,3, L2 1e-4)
+kind = "mlp"
+hidden = [5]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+[variants.baseline_z]                # entradas em z-score (média/desvio do fold de treino), sem BatchNorm
+kind = "mlp"
+hidden = [5]
+standardize = true
+
+# ---- DeepNN (100 → 128 → 64 → 32 → 1): fatorial BN × dropout × L2
+[variants.deep]                      # = tfdl.models.deep
+kind = "mlp"
+hidden = [128, 64, 32]
+[variants.deep_bn]
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+[variants.deep_do]
+kind = "mlp"
+hidden = [128, 64, 32]
+dropout = 0.3
+[variants.deep_l2]
+kind = "mlp"
+hidden = [128, 64, 32]
+weight_decay = 1e-4
+[variants.deep_bn_do]
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+[variants.deep_bn_l2]
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+weight_decay = 1e-4
+[variants.deep_do_l2]
+kind = "mlp"
+hidden = [128, 64, 32]
+dropout = 0.3
+weight_decay = 1e-4
+[variants.deep_reg]                  # = tfdl.models.deep_reg + TRAIN_CFG (BN, dropout 0,3, L2 1e-4)
+kind = "mlp"
+hidden = [128, 64, 32]
+batchnorm = true
+dropout = 0.3
+weight_decay = 1e-4
+[variants.deep_z]                    # DeepNN com entradas em z-score, sem BatchNorm
+kind = "mlp"
+hidden = [128, 64, 32]
+standardize = true
+
+# ---- AutoEncoder + Classificador do artigo (para ter os quatro modelos com a mesma validação repetida)
+[variants.ae]
+kind = "ae"
+encoder = [64, 32]
+latent = 8
+head = [16]
+freeze = true

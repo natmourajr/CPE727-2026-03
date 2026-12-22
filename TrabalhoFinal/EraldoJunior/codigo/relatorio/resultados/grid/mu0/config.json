@@ -1,0 +1,64 @@
+{
+  "sig": [
+    "data/zee/mu0/*.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu0/*.NTUPLE.root"
+  ],
+  "test_sig": null,
+  "test_bkg": null,
+  "rings": "std",
+  "out": "results/grid/mu0",
+  "models": [
+    "baseline",
+    "deep",
+    "deep_reg",
+    "deep_reg_top",
+    "ae",
+    "ae_top"
+  ],
+  "folds": 5,
+  "inits": 3,
+  "max_epochs": 300,
+  "patience": 25,
+  "et_min": 15.0,
+  "seed": 0,
+  "n_sig": 7696,
+  "n_bkg": 3921,
+  "n_test": 2324,
+  "mu_dev": 0.0,
+  "mu_test": 0.0,
+  "grid_config": "configs/grid/mu0.toml",
+  "chosen": {
+    "baseline": "hidden=5 lr=0.003 batch=256",
+    "deep": "hidden=256-128-64 lr=0.001 batch=256",
+    "deep_reg": "hidden=64-32 batchnorm=True dropout=0.5 weight_decay=0.001",
+    "deep_reg_top": "hidden=128-64-32 batchnorm=True dropout=0.5 weight_decay=0.001",
+    "ae": "encoder=64-32 latent=32 head=32-16 freeze=True",
+    "ae_top": "encoder=128-64 latent=32 head=32-16 freeze=True"
+  },
+  "rule": "regra do um erro-padrão (ESL §7.10): parte da combinação de maior SP máximo médio de validação; as com média ≥ média_melhor − 1.0·EP_melhor (EP = desvio entre folds / √k) contam como empate e, entre elas, vence a de menos parâmetros (total); persistindo, a de maior média",
+  "env": {
+    "host": "maquina1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+    "cpus": 40,
+    "workers": 36,
+    "nice": 10,
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "commit": "4cdcee2",
+    "argv": [
+      "scripts/grid_search.py",
+      "--config",
+      "configs/grid/mu0.toml",
+      "--out",
+      "results/grid/mu0",
+      "--workers",
+      "36",
+      "--phase",
+      "2"
+    ]
+  }
+}

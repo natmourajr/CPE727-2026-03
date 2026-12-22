@@ -1,0 +1,36 @@
+[mu0] teste idêntico ao de results/mu0 (2324 clusters); desenvolvimento 9293, teste 2324 clusters (leitura 9 s)
+[mu0] exploração: 56 s
+[mu0] referências ajustadas (15 folds): 117 s
+[mu0] Regressão logística (100 anéis, L2): SP máx teste 95.36 ± 0.17
+[mu0] Corte em R_η: SP máx teste 80.10 ± 0.00
+[mu0] Corte em R_had: SP máx teste 73.22 ± 0.00
+[mu0] Corte em E_ratio: SP máx teste 83.99 ± 0.00
+[mu0] total 196 s → results/eda/mu0
+[mu0_l0] teste idêntico ao de results/mu0_l0 (2324 clusters); desenvolvimento 9293, teste 2324 clusters (leitura 9 s)
+[mu0_l0] exploração: 80 s
+[mu0_l0] referências ajustadas (15 folds): 127 s
+[mu0_l0] Regressão logística (100 anéis, L2): SP máx teste 96.11 ± 0.17
+[mu0_l0] Corte em R_η: SP máx teste 80.10 ± 0.00
+[mu0_l0] Corte em R_had: SP máx teste 73.22 ± 0.00
+[mu0_l0] Corte em E_ratio: SP máx teste 83.99 ± 0.00
+[mu0_l0] total 230 s → results/eda/mu0_l0
+[mu250_300] teste idêntico ao de results/mu250_300 (3753 clusters); desenvolvimento 7435, teste 3753 clusters (leitura 3 s)
+[mu250_300] exploração: 32 s
+[mu250_300] referências ajustadas (15 folds): 67 s
+[mu250_300] Regressão logística (100 anéis, L2): SP máx teste 84.47 ± 0.14
+[mu250_300] Corte em R_η: SP máx teste 72.03 ± 0.00
+[mu250_300] Corte em R_had: SP máx teste 57.26 ± 0.00
+[mu250_300] Corte em E_ratio: SP máx teste 83.04 ± 0.00
+[mu250_300] total 113 s → results/eda/mu250_300
+[mu250_300_l0] teste idêntico ao de results/mu250_300_l0 (3753 clusters); desenvolvimento 7435, teste 3753 clusters (leitura 3 s)
+[mu250_300_l0] exploração: 33 s
+[mu250_300_l0] referências ajustadas (15 folds): 72 s
+[mu250_300_l0] Regressão logística (100 anéis, L2): SP máx teste 86.08 ± 0.23
+[mu250_300_l0] Corte em R_η: SP máx teste 72.03 ± 0.00
+[mu250_300_l0] Corte em R_had: SP máx teste 57.26 ± 0.00
+[mu250_300_l0] Corte em E_ratio: SP máx teste 83.04 ± 0.00
+[mu250_300_l0] total 119 s → results/eda/mu250_300_l0
+
+real	11m3.473s
+user	148m16.160s
+sys	0m2.500s

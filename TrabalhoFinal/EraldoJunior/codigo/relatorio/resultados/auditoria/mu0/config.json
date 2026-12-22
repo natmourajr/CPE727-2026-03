@@ -1,0 +1,38 @@
+{
+  "sig": [
+    "data/zee/mu0/*.NTUPLE.root"
+  ],
+  "bkg": [
+    "data/jets/mu0/*.NTUPLE.root"
+  ],
+  "test_sig": null,
+  "test_bkg": null,
+  "rings": "std",
+  "out": "results/auditoria/mu0",
+  "models": [
+    "dummy_prior",
+    "dummy_stratified",
+    "hgb"
+  ],
+  "folds": 5,
+  "repeats": 3,
+  "inits": 1,
+  "max_epochs": null,
+  "patience": null,
+  "et_min": 15.0,
+  "seed": 0,
+  "n_sig": 7696,
+  "n_bkg": 3921,
+  "n_test": 2324,
+  "mu_dev": 0.0,
+  "mu_test": 0.0,
+  "grid_config": "configs/grid/mu0.toml",
+  "chosen": {
+    "dummy_prior": "",
+    "dummy_stratified": "",
+    "hgb": ""
+  },
+  "rule": "referência (dummy, gradient boosting)",
+  "auditoria_config": "configs/auditoria.toml",
+  "subsample": null
+}

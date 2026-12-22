@@ -1,0 +1,11 @@
+mu250_300: bootstrap 20/200 (65 s)
+mu250_300: bootstrap 40/200 (120 s)
+mu250_300: bootstrap 60/200 (175 s)
+mu250_300: bootstrap 80/200 (231 s)
+mu250_300: bootstrap 100/200 (287 s)
+mu250_300: bootstrap 120/200 (341 s)
+mu250_300: bootstrap 140/200 (396 s)
+mu250_300: bootstrap 160/200 (453 s)
+mu250_300: bootstrap 180/200 (508 s)
+mu250_300: bootstrap 200/200 (563 s)
+== mu250_300: 564 s
