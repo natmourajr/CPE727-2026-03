@@ -1,0 +1,15 @@
+torch
+pytorch-lightning
+numpy
+polars
+pandas
+optuna
+tensorboard
+matplotlib
+seaborn
+scipy
+scikit-learn
+pyarrow
+jupyter
+mplhep
+hist
